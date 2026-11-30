@@ -1,466 +1,57 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>news | Maksim (Max) Zhdanov</title>
+<meta name="description" content="News">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
 
-  <!-- Head -->
-  <head>
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">    <!-- Metadata, OpenGraph and Schema.org -->
-    
+<nav>
+  <a href="/" class="brand"><b>Maksim</b> Zhdanov</a>
+  <a href="/">about</a>
+  <a href="/blog/">blog</a>
+  <a href="/publications/">publications</a>
+  <a href="/repositories/">repositories</a>
+  <a href="/assets/pdf/cv.pdf" class="sep">cv</a>
+</nav>
 
-    <!-- Standard metadata -->
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>news | Maksim (Max) Zhdanov</title>
-    <meta name="author" content="Maksim (Max) Zhdanov">
-    <meta name="description" content="Maksim (Max) Zhdanov, PhD student at AMLab (University of Amsterdam). Sparse attention, long-context modeling, and hardware-aligned architectures for large-scale weather forecasting.">
+<main class="page">
+  <h1 class="plain">news</h1>
 
-    <!-- OpenGraph -->
-    <meta property="og:site_name" content="Maksim (Max) Zhdanov">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Maksim (Max) Zhdanov | news">
-    <meta property="og:url" content="https://maxxxzdn.github.io/news/">
-    <meta property="og:description" content="Maksim (Max) Zhdanov, PhD student at AMLab (University of Amsterdam). Sparse attention, long-context modeling, and hardware-aligned architectures for large-scale weather forecasting.">
-    <meta property="og:image" content="https://maxxxzdn.github.io/assets/img/prof_pic.jpeg">
-    <meta property="og:locale" content="en">
+  <table class="rows">
+    <tr><th>Sep 2026</th><td>[🥳 Papers accepted] Two papers were <code>accepted</code> to NeurIPS 2026: <a href="https://arxiv.org/abs/2605.10302">Follow the Mean</a> and <a href="https://arxiv.org/abs/2607.19378">HyenaND</a>!</td></tr>
+    <tr><th>Jun 2026</th><td>I started my internship at Google DeepMind 🚀</td></tr>
+    <tr><th>May 2026</th><td>[🥳 Paper accepted] Mosaic was accepted to ICML 2026! See the <a href="https://x.com/maxxxzdn/status/2057026766380659085">twitter thread</a> for details and a demo.</td></tr>
+    <tr><th>May 2026</th><td>[📰 New blog post] I shared my <a href="/blog/triton/">introduction to Triton</a> which I gave to students at the University of Amsterdam, covering GPU basics, kernel fusion, and Flash Attention.</td></tr>
+    <tr><th>Feb 2026</th><td>I started my internship at <code>CuspAI</code> working with Govert Verkes and Pim de Haan on agentic material discovery.</td></tr>
+    <tr><th>Jan 2026</th><td>[🥳 Paper accepted] <a href="https://arxiv.org/abs/2512.01738">MSPT</a> was <code>accepted</code> to CVPR 2026!</td></tr>
+    <tr><th>Jan 2026</th><td>[🥳 Paper accepted] <a href="https://arxiv.org/abs/2505.12880">AdS-GNN</a> was <code>accepted</code> to ICLR 2026! See you all in Rio 🇧🇷!</td></tr>
+    <tr><th>Dec 2025</th><td>[🚨 New paper] We depeloped <a href="https://arxiv.org/abs/2512.01738">MSPT</a> - parallelized multi-scale attention method based on hierarchical partitioning of data. It is incredibly fast and achieves SOTA performance on multiple PDE tasks.</td></tr>
+    <tr><th>Dec 2025</th><td>[🥳 Paper accepted] Our submission <a href="https://openreview.net/forum?id=NN17y897WG">Adaptive Mesh Quantization for Neural PDE Solvers</a> was accepted to TMLR! We suggest a data-driven way of quantizing message-passing neural networks inspired by speculative decoding.</td></tr>
+    <tr><th>Oct 2025</th><td>[🚨 Workshop paper] We introduce <a href="https://arxiv.org/abs/2510.14007">Conditional Clifford-Steerable convolution</a>, where we condition the convolutional operator with auxiliary information, achieving highly expressive, equivariant, and efficient framework which we apply to PDE modelling. Accepted to AI4Science Workshop at NeurIPS 2025.</td></tr>
+    <tr><th>Oct 2025</th><td>I implemented Clifford neural networks in Triton, see <a href="https://github.com/maxxxzdn/flash-clifford"><code>flash-clifford</code></a>. It is now the fastest implementation of equivariant neural networks, so do check it out if you are into it!</td></tr>
+    <tr><th>Jun 2025</th><td>[🤹 New blog post] I wrote a <a href="https://maxxxzdn.github.io/blog/erwin/">blog</a> about Erwin where I describe the motivation behind it as well as where it lands in the current landscape of sub-quadratic architectures for irregular data.</td></tr>
+    <tr><th>Jun 2025</th><td>[🚨 Workshop paper] We introduce <a href="https://arxiv.org/abs/2506.12541">Ball Sparse Attention</a>: a novel sub-quadratic attention mechanism for irregular data that merges Erwin and Native Sparse Attention. Fantastic effort from my students.</td></tr>
+    <tr><th>May 2025</th><td><a href="http://arxiv.org/abs/2502.17019">Erwin</a> was <code>accepted</code> to ICML 2025! See you all in Vancouver! Blog post soon 👀</td></tr>
+    <tr><th>Mar 2025</th><td>[🚨 Workshop paper] We introduce <a href="https://openreview.net/forum?id=8aTDqamK5u">AdS-GNN</a>: a conformal group invariant analogue of EGNN. On top of rotations and reflections it is also scale invariant. <code>Accepted</code> to ICLR 2025 Workshop on Machine Learning Multiscale Processes.</td></tr>
+    <tr><th>Feb 2025</th><td>[🚨 New paper] We developed a novel local attention mechanism for point clouds which is based on ball tree partitioning. Blazing fast and expressive, <a href="https://arxiv.org/abs/2502.17019">Erwin</a> achieves SOTA on multiple physical benchmarks.</td></tr>
+    <tr><th>May 2024</th><td>Clifford-Steerable CNNs was <code>accepted</code> to ICML 2024! See you all in Vienna!</td></tr>
+    <tr><th>Feb 2024</th><td>Together with David Ruhe, Maurice Weiler and others, we have developed <code>Clifford-Steerable CNNs</code> - a new class of isometry-equivariant CNNs that are able to operate on pseudo-Euclidean spaces, such as Euclidean space and Minkowski spacetime. Really strong results on PDEs, new relativistic benchmark and lots of very cool math. The paper is available <a href="https://arxiv.org/abs/2402.14730">here</a>.</td></tr>
+    <tr><th>Sep 2023</th><td>Our paper <code>Implicit Convolutional Kernels for Steerable CNNs</code> has been accepted to NeurIPS 2023! We developed a simple and efficient way to parameterize group equivariant convolutional kernels using implicit neural representation, which greatly simplifies the design of steerable CNNs. Check out the <a href="/blog/implicit_kernels.html">blog post</a> for details.</td></tr>
+    <tr><th>Apr 2023</th><td>Absolutely thrilled to announce that I will join the University of Amsterdam and start my PhD this spring, working with Max Welling, Jan-Willem van de Meent and Alfons Hoekstra!</td></tr>
+    <tr><th>Nov 2022</th><td>Extremely proud to present the result of the LOGML research project I have been involved in for the last 3 months under the supervision of Gabriele Cesa. Equivariance for the win!</td></tr>
+    <tr><th>Aug 2022</th><td>Recently, I participated at ICPR 2022, where I presented the paper “Investigating Brain Connectivity with Graph Neural Networks and GNNExplainer”. The GitHub repo is available, and the recording will be released soon too.</td></tr>
+    <tr><th>Jul 2022</th><td>Our <a href="/publications/">paper</a> “Learning Generative Factors of EEG Data with Variational auto-encoders” was accepted to DGM4MICCAI 🎉 Happy to present the results in Singapur in September.</td></tr>
+    <tr><th>Jul 2022</th><td>In July, I participated in <a href="/assets/pdf/eeml2022.pdf">EEML</a> summer school, Swiss Equivariant Workshop and LOGML summer school. Over there, I gave poster presentations and participated in a project led by Gabriele Cesa on implicit kernels for steerable CNNs. Stay tuned for the results!</td></tr>
+    <tr><th>Jun 2022</th><td>Last week I attended <a href="/assets/pdf/mlss2022.pdf">ML summer school</a> in Krakow, where I presented our new paper on <a href="/assets/pdf/ccvae_poster.pdf">generative modelling in neuroscience</a>.</td></tr>
+    <tr><th>Jun 2022</th><td>I participated in the Helmholtz AI conference and gave two poster presentations. One is about <a href="/assets/pdf/ccvae_poster.pdf">generative modelling in neuroscience</a>, and the second is about <a href="/assets/pdf/gisaxs_poster.pdf">ML for GISAXS reconstruction</a>.</td></tr>
+    <tr><th>May 2022</th><td>I will be presenting the <a href="/publications/">paper</a> “Investigating Brain Connectivity with Graph Neural Networks and GNNExplainer” at ICPR 2022.</td></tr>
+    <tr><th>Mar 2022</th><td>I graduated from the Faculty of Computer Science of TU Dresden. See my thesis <a href="/assets/pdf/msc_thesis.pdf">here</a>.</td></tr>
+  </table>
+</main>
 
-    <!-- Twitter card -->
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="news">
-    <meta name="twitter:description" content="Maksim (Max) Zhdanov, PhD student at AMLab (University of Amsterdam). Sparse attention, long-context modeling, and hardware-aligned architectures for large-scale weather forecasting.">
-    <meta name="twitter:image" content="https://maxxxzdn.github.io/assets/img/prof_pic.jpeg">
-    <meta name="twitter:site" content="@maxxxzdn">
-    <meta name="twitter:creator" content="@maxxxzdn">
-
-
-    <!-- Bootstrap & MDB -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha256-DF7Zhf293AJxJNTmh5zhoYYIMs2oXitRfBjY+9L//AY=" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/css/mdb.min.css" integrity="sha256-jpjYvU3G3N6nrrBwXJoVEYI/0zw8htfFnhT9ljN3JJw=" crossorigin="anonymous">
-
-    <!-- Fonts & Icons -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/all.min.css" integrity="sha256-mUZM63G8m73Mcidfrv5E+Y61y7a12O5mW4ezU3bxqW4=" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.1/css/academicons.min.css" integrity="sha256-i1+4qU2G2860dGGIOJscdC30s9beBXjFfzjWLjBRsBg=" crossorigin="anonymous">
-    <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons">
-    <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;700&amp;display=swap">
-
-    <!-- Code Syntax Highlighting -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jwarby/jekyll-pygments-themes@master/github.css" media="" id="highlight_theme_light">
-
-    <!-- Styles -->
-    
-    <link rel="shortcut icon" href="/assets/img/artificial-intelligence.png">
-    
-    <link rel="stylesheet" href="/assets/css/main.css">
-    <link rel="canonical" href="https://maxxxzdn.github.io/news/">
-    
-    <!-- Dark Mode -->
-    
-
-  </head>
-
-  <!-- Body -->
-  <body class="fixed-top-nav ">
-
-    <!-- Header --><header>
-  <!-- Nav Bar -->
-  <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top">
-    <div class="container">
-      <a class="navbar-brand title font-weight-lighter" href="/"><span class="font-weight-bold">Maksim </span>Zhdanov</a>
-      
-      <!-- Navbar Toggle -->
-      <button class="navbar-toggler collapsed ml-auto" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="sr-only">Toggle navigation</span>
-        <span class="icon-bar top-bar"></span>
-        <span class="icon-bar middle-bar"></span>
-        <span class="icon-bar bottom-bar"></span>
-      </button>
-
-      <div class="collapse navbar-collapse text-right" id="navbarNav">
-        <ul class="navbar-nav ml-auto flex-nowrap">
-
-          <!-- OPTIMIZED: Direct access instead of loop -->
-          
-
-          <!-- About -->
-          <li class="nav-item ">
-            <a class="nav-link" href="/">about</a>
-          </li>
-          
-          
-          <!-- Blog -->
-          <li class="nav-item ">
-            <a class="nav-link" href="/blog/">blog</a>
-          </li>
-          
-          <!-- Other pages -->
-          <li class="nav-item ">
-            <a class="nav-link" href="/publications/">publications</a>
-          </li>
-          <li class="nav-item ">
-            <a class="nav-link" href="/repositories/">repositories</a>
-          </li>
-<li class="nav-item nav-item-separator">
-          <li class="nav-item ">
-            <a class="nav-link" href="/assets/pdf/cv.pdf">cv</a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </nav>
-  
-
-  <!-- Scrolling Progress Bar -->
-  <progress id="progress" value="0">
-    <div class="progress-container">
-      <span class="progress-bar"></span>
-    </div>
-  </progress>
-</header>
-
-    <!-- Content -->
-    <div class="container mt-5">
-      <style>
-
-.post-description {
-  font-size: 1em; 
-}
-</style>
-
-<!-- page.html -->
-<div class="post">
-
-    <header class="post-header">
-      <h2 class="post-title">news</h2>
-      <p class="post-description"></p>
-    </header>
-
-    <article>
-      
-          <div class="news">
-            <div class="table-responsive">
-              <table class="table table-sm table-borderless">
-                <tr>
-                  <th scope="row">Sep 2026</th>
-                  <td>
-                    [🥳 Papers accepted] Two papers were <code class="language-plaintext highlighter-rouge">accepted</code> to NeurIPS 2026: <a href="https://arxiv.org/abs/2605.10302" rel="external nofollow noopener" target="_blank">Follow the Mean</a> and <a href="https://arxiv.org/abs/2607.19378" rel="external nofollow noopener" target="_blank">HyenaND</a>!
-
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row">Jun 2026</th>
-                  <td>
-                    I started my internship at Google DeepMind 🚀
-
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row">May 2026</th>
-                  <td>
-                    [🥳 Paper accepted] Mosaic was accepted to ICML 2026! See the <a href="https://x.com/maxxxzdn/status/2057026766380659085" rel="external nofollow noopener" target="_blank">twitter thread</a> for details and a demo.
-
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row">May 2026</th>
-                  <td>
-                    [📰 New blog post] I shared my <a href="/blog/triton/">introduction to Triton</a> which I gave to students at the University of Amsterdam, covering GPU basics, kernel fusion, and Flash Attention.
-
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row">Feb 2026</th>
-                  <td>
-                    I started my internship at <code class="language-plaintext highlighter-rouge">CuspAI</code> working with Govert Verkes and Pim de Haan on agentic material discovery.
-
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row">Jan 2026</th>
-                  <td>
-                    [🥳 Paper accepted] <a href="https://arxiv.org/abs/2512.01738" rel="external nofollow noopener" target="_blank">MSPT</a> was <code class="language-plaintext highlighter-rouge">accepted</code> to CVPR 2026!
-
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row">Jan 2026</th>
-                  <td>
-                    [🥳 Paper accepted] <a href="https://arxiv.org/abs/2505.12880" rel="external nofollow noopener" target="_blank">AdS-GNN</a> was <code class="language-plaintext highlighter-rouge">accepted</code> to ICLR 2026! See you all in Rio 🇧🇷!
-
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row">Dec 2025</th>
-                  <td>
-                    [🚨 New paper] We depeloped <a href="https://arxiv.org/abs/2512.01738" rel="external nofollow noopener" target="_blank">MSPT</a> - parallelized multi-scale attention method based on hierarchical partitioning of data. It is incredibly fast and achieves SOTA performance on multiple PDE tasks.
-
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row">Dec 2025</th>
-                  <td>
-                    [🥳 Paper accepted] Our submission <a href="https://openreview.net/forum?id=NN17y897WG" rel="external nofollow noopener" target="_blank">Adaptive Mesh Quantization for Neural PDE Solvers</a> was accepted to TMLR! We suggest a data-driven way of quantizing message-passing neural networks inspired by speculative decoding.
-
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row">Oct 2025</th>
-                  <td>
-                    [🚨 Workshop paper] We introduce <a href="https://arxiv.org/abs/2510.14007" rel="external nofollow noopener" target="_blank">Conditional Clifford-Steerable convolution</a>, where we condition the convolutional operator with auxiliary information, achieving highly expressive, equivariant, and efficient framework which we apply to PDE modelling. Accepted to AI4Science Workshop at NeurIPS 2025.
-
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row">Oct 2025</th>
-                  <td>
-                    I implemented Clifford neural networks in Triton, see <a href="https://github.com/maxxxzdn/flash-clifford" rel="external nofollow noopener" target="_blank"><code class="language-plaintext highlighter-rouge">flash-clifford</code></a>. It is now the fastest implementation of equivariant neural networks, so do check it out if you are into it!
-
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row">Jun 2025</th>
-                  <td>
-                    [🤹 New blog post] I wrote a <a href="https://maxxxzdn.github.io/blog/erwin/">blog</a> about Erwin where I describe the motivation behind it as well as where it lands in the current landscape of sub-quadratic architectures for irregular data.
-
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row">Jun 2025</th>
-                  <td>
-                    [🚨 Workshop paper] We introduce <a href="https://arxiv.org/abs/2506.12541" rel="external nofollow noopener" target="_blank">Ball Sparse Attention</a>: a novel sub-quadratic attention mechanism for irregular data that merges Erwin and Native Sparse Attention. Fantastic effort from my students.
-
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row">May 2025</th>
-                  <td>
-                    <a href="http://arxiv.org/abs/2502.17019" rel="external nofollow noopener" target="_blank">Erwin</a> was <code class="language-plaintext highlighter-rouge">accepted</code> to ICML 2025! See you all in Vancouver! Blog post soon 👀
-
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row">Mar 2025</th>
-                  <td>
-                    [🚨 Workshop paper] We introduce <a href="https://openreview.net/forum?id=8aTDqamK5u" rel="external nofollow noopener" target="_blank">AdS-GNN</a>: a conformal group invariant analogue of EGNN. On top of rotations and reflections it is also scale invariant. <code class="language-plaintext highlighter-rouge">Accepted</code> to ICLR 2025 Workshop on Machine Learning Multiscale Processes.
-
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row">Feb 2025</th>
-                  <td>
-                    [🚨 New paper] We developed a novel local attention mechanism for point clouds which is based on ball tree partitioning. Blazing fast and expressive, <a href="https://arxiv.org/abs/2502.17019" rel="external nofollow noopener" target="_blank">Erwin</a> achieves SOTA on multiple physical benchmarks.
-
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row">May 2024</th>
-                  <td>
-                    Clifford-Steerable CNNs was <code class="language-plaintext highlighter-rouge">accepted</code> to ICML 2024! See you all in Vienna!
-
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row">Feb 2024</th>
-                  <td>
-                    Together with David Ruhe, Maurice Weiler and others, we have developed <code class="language-plaintext highlighter-rouge">Clifford-Steerable CNNs</code> - a new class of isometry-equivariant CNNs that are able to operate on pseudo-Euclidean spaces, such as Euclidean space and Minkowski spacetime. Really strong results on PDEs, new relativistic benchmark and lots of very cool math. The paper is available <a href="https://arxiv.org/abs/2402.14730" rel="external nofollow noopener" target="_blank">here</a>.
-
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row">Sep 2023</th>
-                  <td>
-                    Our paper <code class="language-plaintext highlighter-rouge">Implicit Convolutional Kernels for Steerable CNNs</code> has been accepted to NeurIPS 2023! We developed a simple and efficient way to parameterize group equivariant convolutional kernels using implicit neural representation, which greatly simplifies the design of steerable CNNs. Check out the <a href="../blog/implicit_kernels.html">blog post</a> for details.
-
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row">Apr 2023</th>
-                  <td>
-                    Absolutely thrilled to announce that I will join the University of Amsterdam and start my PhD this spring, working with Max Welling, Jan-Willem van de Meent and Alfons Hoekstra!
-
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row">Nov 2022</th>
-                  <td>
-                    Extremely proud to present the result of the LOGML research project I have been involved in for the last 3 months under the supervision of Gabriele Cesa. Equivariance for the win!
-
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row">Aug 2022</th>
-                  <td>
-                    Recently, I participated at ICPR 2022, where I presented the paper “Investigating Brain Connectivity with Graph Neural Networks and GNNExplainer”. The GitHub repo is available, and the recording will be released soon too.
-
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row">Jul 2022</th>
-                  <td>
-                    Our <a href="/publications/">paper</a> “Learning Generative Factors of EEG Data with Variational auto-encoders” was accepted to DGM4MICCAI 🎉 Happy to present the results in Singapur in September.
-
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row">Jul 2022</th>
-                  <td>
-                    In July, I participated in <a href="assets/pdf/eeml2022.pdf">EEML</a> summer school, Swiss Equivariant Workshop and LOGML summer school. Over there, I gave poster presentations and participated in a project led by Gabriele Cesa on implicit kernels for steerable CNNs. Stay tuned for the results!
-
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row">Jun 2022</th>
-                  <td>
-                    Last week I attended <a href="assets/pdf/mlss2022.pdf">ML summer school</a> in Krakow, where I presented our new paper on <a href="assets/pdf/ccvae_poster.pdf">generative modelling in neuroscience</a>.
-
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row">Jun 2022</th>
-                  <td>
-                    I participated in the Helmholtz AI conference and gave two poster presentations. One is about <a href="assets/pdf/ccvae_poster.pdf">generative modelling in neuroscience</a>, and the second is about <a href="assets/pdf/gisaxs_poster.pdf">ML for GISAXS reconstruction</a>.
-
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row">May 2022</th>
-                  <td>
-                    I will be presenting the <a href="/publications/">paper</a> “Investigating Brain Connectivity with Graph Neural Networks and GNNExplainer” at ICPR 2022.
-
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row">Mar 2022</th>
-                  <td>
-                    I graduated from the Faculty of Computer Science of TU Dresden. See my thesis <a href="assets/pdf/msc_thesis.pdf">here</a>.
-
-                  </td>
-                </tr>
-              </table>
-            </div>
-          </div>
-
-
-    </article>
-
-</div>
-    </div>
-
-    <!-- Footer -->
-
-    <!-- JavaScripts -->
-    <!-- jQuery -->
-  <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
-
-    <!-- Bootsrap & MDB scripts -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/js/bootstrap.bundle.min.js" integrity="sha256-fgLAgv7fyCGopR/gBNq2iW3ZKIdqIcyshnUULC4vex8=" crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/js/mdb.min.js" integrity="sha256-NdbiivsvWt7VYCt6hYNT3h/th9vSTL4EDWeGs5SN3DA=" crossorigin="anonymous"></script>
-
-    <!-- Masonry & imagesLoaded -->
-  <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@4.1.4/imagesloaded.pkgd.min.js" integrity="sha256-lqvxZrPLtfffUl2G/e7szqSvPBILGbwmsGE1MKlOi0Q=" crossorigin="anonymous"></script>
-  <script defer src="/assets/js/masonry.js" type="text/javascript"></script>
-    
-  <!-- Medium Zoom JS -->
-  <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.0.8/dist/medium-zoom.min.js" integrity="sha256-7PhEpEWEW0XXQ0k6kQrPKwuoIomz8R8IYyuU1Qew4P8=" crossorigin="anonymous"></script>
-  <script defer src="/assets/js/zoom.js"></script><!-- Load Common JS -->
-  <script defer src="/assets/js/common.js"></script>
-  <script defer src="/assets/js/copy_code.js" type="text/javascript"></script>
-  <script defer src="/assets/js/profile_switcher.js"></script>
-
-    
-
-    <!-- MathJax -->
-  <script type="text/javascript">
-    window.MathJax = {
-      tex: {
-        tags: 'ams',
-        inlineMath: [['$', '$'], ['\\(', '\\)']],
-        displayMath: [['$$', '$$'], ['\\[', '\\]']],
-        processEscapes: true,
-        processEnvironments: true
-      }
-    };
-  </script>
-  <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.0/es5/tex-mml-chtml.js"></script>
-
-    
-    
-
-<!-- Scrolling Progress Bar -->
-<script type="text/javascript">
-  /*
-   * This JavaScript code has been adapted from the article 
-   * https://css-tricks.com/reading-position-indicator/ authored by Pankaj Parashar, 
-   * published on the website https://css-tricks.com on the 7th of May, 2014.
-   * Couple of changes were made to the original code to make it compatible 
-   * with the `al-foio` theme.
-   */
-  const progressBar = $("#progress");
-  /*
-   * We set up the bar after all elements are done loading.
-   * In some cases, if the images in the page are larger than the intended
-   * size they'll have on the page, they'll be resized via CSS to accomodate
-   * the desired size. This mistake, however, breaks the computations as the
-   * scroll size is computed as soon as the elements finish loading.
-   * To account for this, a minimal delay was introduced before computing the
-   * values.
-   */
-  window.onload = function () {
-    setTimeout(progressBarSetup, 50);
-  };
-  /*
-   * We set up the bar according to the browser.
-   * If the browser supports the progress element we use that.
-   * Otherwise, we resize the bar thru CSS styling
-   */
-  function progressBarSetup() {
-    if ("max" in document.createElement("progress")) {
-      initializeProgressElement();
-      $(document).on("scroll", function() {
-        progressBar.attr({ value: getCurrentScrollPosition() });
-      });
-      $(window).on("resize", initializeProgressElement);
-    } else {
-      resizeProgressBar();
-      $(document).on("scroll", resizeProgressBar);
-      $(window).on("resize", resizeProgressBar);
-    }
-  }
-  /*
-   * The vertical scroll position is the same as the number of pixels that
-   * are hidden from view above the scrollable area. Thus, a value > 0 is
-   * how much the user has scrolled from the top
-   */
-  function getCurrentScrollPosition() {
-    return $(window).scrollTop();
-  }
-
-  function initializeProgressElement() {
-    let navbarHeight = $("#navbar").outerHeight(true);
-    $("body").css({ "padding-top": navbarHeight });
-    $("progress-container").css({ "padding-top": navbarHeight });
-    progressBar.css({ top: navbarHeight });
-    progressBar.attr({
-      max: getDistanceToScroll(),
-      value: getCurrentScrollPosition(),
-    });
-  }
-  /*
-   * The offset between the html document height and the browser viewport
-   * height will be greater than zero if vertical scroll is possible.
-   * This is the distance the user can scroll
-   */
-  function getDistanceToScroll() {
-    return $(document).height() - $(window).height();
-  }
-
-  function resizeProgressBar() {
-    progressBar.css({ width: getWidthPercentage() + "%" });
-  }
-  // The scroll ratio equals the percentage to resize the bar
-  function getWidthPercentage() {
-    return (getCurrentScrollPosition() / getDistanceToScroll()) * 100;
-  }
-</script>
-
-  </body>
+</body>
 </html>

@@ -1,580 +1,123 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maksim (Max) Zhdanov</title>
+<meta name="description" content="Maksim (Max) Zhdanov. Making sand think.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-  <!-- Head -->
-  <head>
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">    <!-- Metadata, OpenGraph and Schema.org -->
-    
+<nav>
+  <a href="/" aria-current="page">about</a>
+  <a href="/blog/">blog</a>
+  <a href="/publications/">publications</a>
+  <a href="/repositories/">repositories</a>
+  <a href="/assets/pdf/cv.pdf" class="sep">cv</a>
+</nav>
 
-    <!-- Standard metadata -->
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>Maksim (Max) Zhdanov</title>
-    <meta name="author" content="Maksim (Max) Zhdanov">
-    <meta name="description" content="Maksim (Max) Zhdanov, PhD student at AMLab (University of Amsterdam). Sparse attention, long-context modeling, and hardware-aligned architectures for large-scale weather forecasting.">
+<main>
+  <aside>
+    <label class="photo" title="click to swap">
+      <input type="checkbox" aria-label="Swap photo">
+      <img class="a" src="img/prof.webp" width="680" height="791" alt="Maksim Zhdanov">
+      <img class="b" src="img/prof-alt.webp" width="680" height="909" alt="Maksim Zhdanov, alternate photo" loading="lazy">
+    </label>
+    <h1><b>Maksim</b> (Max) Zhdanov</h1>
+    <p class="tag">making sand think</p>
+    <p class="mail"><svg class="i" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M502.3 190.8c3.9-3.1 9.7-.2 9.7 4.7V400c0 26.5-21.5 48-48 48H48c-26.5 0-48-21.5-48-48V195.6c0-5 5.7-7.8 9.7-4.7 22.4 17.4 52.1 39.5 154.1 113.6 21.1 15.4 56.7 47.8 92.2 47.6 35.7.3 72-32.8 92.3-47.6 102-74.1 131.6-96.3 154-113.7zM256 320c23.2.4 56.6-29.2 73.4-41.4 132.7-96.3 142.8-104.7 173.4-128.7 5.8-4.5 9.2-11.5 9.2-18.9v-19c0-26.5-21.5-48-48-48H48C21.5 64 0 85.5 0 112v19c0 7.4 3.4 14.3 9.2 18.9 30.6 23.9 40.7 32.4 173.4 128.7 16.8 12.2 50.2 41.8 73.4 41.4z"/></svg> <a href="mailto:maxxxzdn@pm.me">maxxxzdn@pm.me</a></p>
+    <!-- Icons: Font Awesome Free 5.15.4 (CC BY 4.0, fontawesome.com/license/free); Google Scholar glyph from Academicons 1.9.1 (SIL OFL 1.1) -->
+    <p class="social">
+      <a href="mailto:maxxxzdn@pm.me" aria-label="Email" title="Email"><svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M502.3 190.8c3.9-3.1 9.7-.2 9.7 4.7V400c0 26.5-21.5 48-48 48H48c-26.5 0-48-21.5-48-48V195.6c0-5 5.7-7.8 9.7-4.7 22.4 17.4 52.1 39.5 154.1 113.6 21.1 15.4 56.7 47.8 92.2 47.6 35.7.3 72-32.8 92.3-47.6 102-74.1 131.6-96.3 154-113.7zM256 320c23.2.4 56.6-29.2 73.4-41.4 132.7-96.3 142.8-104.7 173.4-128.7 5.8-4.5 9.2-11.5 9.2-18.9v-19c0-26.5-21.5-48-48-48H48C21.5 64 0 85.5 0 112v19c0 7.4 3.4 14.3 9.2 18.9 30.6 23.9 40.7 32.4 173.4 128.7 16.8 12.2 50.2 41.8 73.4 41.4z"/></svg></a>
+      <a href="https://scholar.google.com/citations?user=Llnm6XgAAAAJ&amp;hl=en" aria-label="Google Scholar" title="Google Scholar"><svg viewBox="0 -448 384 512" fill="currentColor" aria-hidden="true"><path transform="scale(1 -1)" d="M343.759 341.338c7.33887 -0.942383 6.56152 -5.35449 6.56152 -10.6309v-128.667c0 -5.95898 -4.875 -10.834 -10.834 -10.834h-3.98828c-5.95898 0 -10.834 4.87598 -10.834 10.834v128.667c0 5.28906 -0.769531 9.70605 6.62402 10.6357v17.1182l-56.9072 -46.6719 c0.657227 -1.21875 1.28125 -2 1.875 -3.02246c5 -8.85254 7.54785 -19.8613 7.54785 -33.3135c0 -10.3115 -1.71875 -19.5781 -5.2041 -27.7568c-3.46875 -8.18066 -7.6875 -14.8613 -12.6094 -20.0078c-4.9209 -5.16602 -9.85938 -9.88379 -14.7969 -14.1338 c-4.93555 -4.25781 -9.15527 -8.69629 -12.6094 -13.3057c-3.48145 -4.59375 -5.21582 -9.34375 -5.21582 -14.2656c0 -4.92969 2.25 -9.9375 6.73438 -14.9834c4.46875 -5.0625 9.96777 -9.96777 16.4688 -14.8135c6.51562 -4.8125 13.0146 -10.1553 19.5156 -15.9678 c6.51465 -5.80273 11.9834 -13.2715 16.4521 -22.3438c4.50098 -9.10254 6.75 -19.125 6.75 -30.1406c0 -14.5312 -3.7041 -27.6562 -11.0938 -39.3359c-7.40723 -11.6318 -17.0625 -20.9141 -28.9219 -27.7188c-11.8916 -6.85156 -24.6094 -12.0078 -38.1719 -15.4922 c-13.5928 -3.45312 -27.0781 -5.1875 -40.5469 -5.1875c-8.50098 0 -17.0781 0.65625 -25.7061 1.99805c-8.6543 1.34473 -17.3262 3.71973 -26.0605 7.06348c-8.75 3.36719 -16.501 7.5 -23.2188 12.4688c-6.73438 4.91309 -12.1563 11.2578 -16.3125 18.9834 c-4.15723 7.72656 -6.21875 16.4141 -6.21875 26.0625c0 11.4463 3.18652 22.0625 9.57715 31.9619c6.39062 9.82715 14.8594 18.0322 25.3906 24.5313c18.376 11.4297 47.2031 18.4922 86.4365 21.1631c-8.96777 11.2109 -13.4668 21.7666 -13.4668 31.6416 c0 5.61914 1.46777 11.6416 4.375 18.1426c-4.68848 -0.65625 -9.51562 -1.02441 -14.4385 -1.02441c-21.0752 0 -38.874 6.85059 -53.3271 20.6475c-14.4521 13.7744 -21.6719 31.0166 -21.6719 51.8613c0 2.17871 0.0644531 4.10059 0.219727 6.22559h-85.6562 l129.157 112.273h213.89l-19.7646 -15.4307v-27.2314zM236.398 118.858h0.000976562c-1.125 0.789062 -4.04688 2.92188 -8.75098 6.38477c-4.70215 3.49316 -7.28027 5.34375 -7.73438 5.5625c-2.46875 0.445312 -5.93555 0.696289 -10.4043 0.696289 c-9.6416 0 -19.127 -0.852539 -28.4385 -2.55469c-9.3125 -1.65625 -18.5 -4.45215 -27.5615 -8.39844c-9.09473 -3.92383 -16.4395 -9.68945 -22.0322 -17.3154c-5.62598 -7.61621 -8.42285 -16.5859 -8.42285 -26.9053c0 -9.83594 2.46875 -18.6104 7.40625 -26.25 c4.92383 -7.59375 11.4229 -13.5391 19.501 -17.7969c8.0791 -4.26562 16.5469 -7.48535 25.3906 -9.60156c8.85938 -2.10254 17.875 -3.19531 27.0625 -3.19531c18.1709 0 33.8125 4.09277 46.9375 12.2734c13.0928 8.17969 19.6562 20.8115 19.6562 37.8594 c0 3.58594 -0.499023 7.11719 -1.48535 10.5615c-1.03027 3.48535 -2.0459 6.46875 -3.0459 8.94629c-1 2.42969 -2.90625 5.35938 -5.71875 8.7334c-2.79688 3.38281 -4.9375 5.88379 -6.37598 7.54785c-1.46875 1.71875 -4.21582 4.1709 -8.26562 7.41406 c-4.01465 3.25781 -6.57715 5.28809 -7.71875 6.03809zM233.04 219.437h0.000976563c7.37402 8.84473 11.0762 20.0078 11.0762 33.4551c0 11.4541 -1.95117 23.4443 -5.87305 35.9834c-3.90723 12.5547 -10.4229 23.8828 -19.5166 33.9678 c-9.06348 10.1191 -19.5625 15.1572 -31.4375 15.1572c-13.4385 0 -23.751 -4.83496 -30.9375 -14.4854c-7.18555 -9.62402 -10.7812 -21.2812 -10.7812 -34.9756c0 -11.6641 1.96875 -23.5391 5.90625 -35.6475c3.9209 -12.1035 10.3438 -22.9082 19.3438 -32.4307 c8.96777 -9.54785 19.4062 -14.3125 31.2656 -14.3125c13.2188 0 23.5469 4.42871 30.9531 13.2881z"/></svg></a>
+      <a href="https://github.com/maxxxzdn" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 496 512" fill="currentColor" aria-hidden="true"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></a>
+      <a href="https://www.linkedin.com/in/maxxxzdn" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"/></svg></a>
+      <a href="https://twitter.com/maxxxzdn" aria-label="Twitter" title="Twitter"><svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M459.37 151.716c.325 4.548.325 9.097.325 13.645 0 138.72-105.583 298.558-298.558 298.558-59.452 0-114.68-17.219-161.137-47.106 8.447.974 16.568 1.299 25.34 1.299 49.055 0 94.213-16.568 130.274-44.832-46.132-.975-84.792-31.188-98.112-72.772 6.498.974 12.995 1.624 19.818 1.624 9.421 0 18.843-1.3 27.614-3.573-48.081-9.747-84.143-51.98-84.143-102.985v-1.299c13.969 7.797 30.214 12.67 47.431 13.319-28.264-18.843-46.781-51.005-46.781-87.391 0-19.492 5.197-37.36 14.294-52.954 51.655 63.675 129.3 105.258 216.365 109.807-1.624-7.797-2.599-15.918-2.599-24.04 0-57.828 46.782-104.934 104.934-104.934 30.213 0 57.502 12.67 76.67 33.137 23.715-4.548 46.456-13.32 66.599-25.34-7.798 24.366-24.366 44.833-46.132 57.827 21.117-2.273 41.584-8.122 60.426-16.243-14.292 20.791-32.161 39.308-52.628 54.253z"/></svg></a>
+    </p>
+    <p class="chat">Always happy to chat, say hi :)</p>
+  </aside>
 
-    <!-- OpenGraph -->
-    <meta property="og:site_name" content="Maksim (Max) Zhdanov">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Maksim (Max) Zhdanov | about">
-    <meta property="og:url" content="https://maxxxzdn.github.io/">
-    <meta property="og:description" content="Maksim (Max) Zhdanov, PhD student at AMLab (University of Amsterdam). Sparse attention, long-context modeling, and hardware-aligned architectures for large-scale weather forecasting.">
-    <meta property="og:image" content="https://maxxxzdn.github.io/assets/img/prof_pic.jpeg">
-    <meta property="og:locale" content="en">
+  <article>
+    <p>Hi! I am Maksim (for friends Max), welcome to my page :)</p>
+    <blockquote>
+      <p class="py"><code><b>&gt;&gt;&gt;</b> <b class="fn">print</b>(self.status)</code></p>
+      <p>intern at Google DeepMind, prev. intern at CuspAI; 4th year PhD student at AMLab.</p>
+      <p class="py"><code><b>&gt;&gt;&gt;</b> <b class="fn">print</b>(self.supervisors)</code></p>
+      <p>Max Welling and Jan-Willem van de Meent</p>
+      <p class="py"><code><b>&gt;&gt;&gt;</b> <b class="fn">print</b>(self.research_interests)</code></p>
+      <p>sparse attention; long-context modeling; hardware-aligned architectures; large-scale weather forecasting</p>
+    </blockquote>
 
-    <!-- Twitter card -->
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="about">
-    <meta name="twitter:description" content="Maksim (Max) Zhdanov, PhD student at AMLab (University of Amsterdam). Sparse attention, long-context modeling, and hardware-aligned architectures for large-scale weather forecasting.">
-    <meta name="twitter:image" content="https://maxxxzdn.github.io/assets/img/prof_pic.jpeg">
-    <meta name="twitter:site" content="@maxxxzdn">
-    <meta name="twitter:creator" content="@maxxxzdn">
+    <h2><a href="/blog/">latest posts</a></h2>
+    <table class="rows">
+      <tr><th>May 2026</th><td><a href="/blog/triton/">Introduction to Triton</a></td></tr>
+      <tr><th>Jun 2025</th><td><a href="/blog/erwin/">Erwin Transformer</a></td></tr>
+      <tr><th>Aug 2024</th><td><a href="/blog/cscnns.html">Clifford-Steerable CNNs</a></td></tr>
+    </table>
 
+    <h2><a href="/publications/">selected publications</a></h2>
 
-    <!-- Bootstrap & MDB -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha256-DF7Zhf293AJxJNTmh5zhoYYIMs2oXitRfBjY+9L//AY=" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/css/mdb.min.css" integrity="sha256-jpjYvU3G3N6nrrBwXJoVEYI/0zw8htfFnhT9ljN3JJw=" crossorigin="anonymous">
-
-    <!-- Fonts & Icons -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/all.min.css" integrity="sha256-mUZM63G8m73Mcidfrv5E+Y61y7a12O5mW4ezU3bxqW4=" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.1/css/academicons.min.css" integrity="sha256-i1+4qU2G2860dGGIOJscdC30s9beBXjFfzjWLjBRsBg=" crossorigin="anonymous">
-    <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons">
-    <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;700&amp;display=swap">
-
-    <!-- Code Syntax Highlighting -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jwarby/jekyll-pygments-themes@master/github.css" media="" id="highlight_theme_light">
-
-    <!-- Styles -->
-    
-    <link rel="shortcut icon" href="/assets/img/artificial-intelligence.png">
-    
-    <link rel="stylesheet" href="/assets/css/main.css">
-    <link rel="canonical" href="https://maxxxzdn.github.io/">
-    
-    <!-- Dark Mode -->
-    
-
-  </head>
-
-  <!-- Body -->
-  <body class="fixed-top-nav ">
-
-    <!-- Header --><header>
-  <!-- Nav Bar -->
-  <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top">
-    <div class="container">
-      
-      
-      <!-- Navbar Toggle -->
-      <button class="navbar-toggler collapsed ml-auto" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="sr-only">Toggle navigation</span>
-        <span class="icon-bar top-bar"></span>
-        <span class="icon-bar middle-bar"></span>
-        <span class="icon-bar bottom-bar"></span>
-      </button>
-
-      <div class="collapse navbar-collapse text-right" id="navbarNav">
-        <ul class="navbar-nav ml-auto flex-nowrap">
-
-          <!-- OPTIMIZED: Direct access instead of loop -->
-          
-
-          <!-- About -->
-          <li class="nav-item active">
-            <a class="nav-link" href="/">about<span class="sr-only">(current)</span></a>
-          </li>
-          
-          
-          <!-- Blog -->
-          <li class="nav-item ">
-            <a class="nav-link" href="/blog/">blog</a>
-          </li>
-          
-          <!-- Other pages -->
-          <li class="nav-item ">
-            <a class="nav-link" href="/publications/">publications</a>
-          </li>
-          <li class="nav-item ">
-            <a class="nav-link" href="/repositories/">repositories</a>
-          </li>
-<li class="nav-item nav-item-separator">
-          <li class="nav-item ">
-            <a class="nav-link" href="/assets/pdf/cv.pdf">cv</a>
-          </li>
-        </ul>
+    <div class="pub row hl">
+      <div class="thumb"><img src="/img/pub/mosaic.webp" width="560" height="478" alt="" loading="lazy"><span class="badge">ICML</span></div>
+      <div class="info">
+        <p class="title">(Sparse) Attention to the Details: Preserving Spectral Fidelity in ML-based Weather Forecasting Models</p>
+        <p class="authors"><u>Maksim Zhdanov</u>, Ana Lucic, Max Welling, and <span class="more"><input type="checkbox" id="more3" aria-label="Show all authors"><label for="more3">1 more author</label><span>Jan-Willem van de Meent</span></span></p>
+        <p class="venue">ICML 2026, FM4S @ ICLR 2026 (Runner-up Best Paper Award)</p>
+        <div class="links">
+          <input type="checkbox" id="abs3" aria-label="Show abstract"><label for="abs3">abs</label>
+          <a href="https://arxiv.org/abs/2604.16429">arxiv</a>
+          <a href="https://arxiv.org/pdf/2604.16429">pdf</a>
+          <a href="https://huggingface.co/maxxxzdn/mosaic">code</a>
+          <a href="https://maxxxzdn-mosaic.static.hf.space/index.html">demo</a>
+          <p class="abs">We introduce Mosaic, a probabilistic weather forecasting model that addresses two sources of spectral degradation in ML-based weather prediction: (1) training to predict the ensemble mean deterministically and (2) compressive encoding creating an information bottleneck. Mosaic combines learned functional perturbations for ensemble forecasting with block-sparse attention, a hardware-aligned formulation that shares keys and values across spatially adjacent queries, enabling each block to dynamically attend to the most relevant regions. By capturing arbitrarily long-range dependencies at linear cost, Mosaic processes high-resolution weather data without compression. Mosaic at 1.5° resolution matches or outperforms models trained on 0.25° data, with individual ensemble members exhibiting near-perfect spectral alignment across all resolved frequencies.</p>
+        </div>
       </div>
     </div>
-  </nav>
-  
 
-  <!-- Scrolling Progress Bar -->
-  <progress id="progress" value="0">
-    <div class="progress-container">
-      <span class="progress-bar"></span>
-    </div>
-  </progress>
-</header>
-
-    <!-- Content -->
-    <div class="container mt-5">
-      <!-- REMOVED: Duplicate MathJax scripts (already loaded in default.html) -->
-
-<!-- about.html -->
-<article>
-  <div class="column1">
-  <div class="profile float-left">
-
-        <figure>
-  <picture>
-    <source type="image/webp" srcset="/assets/img/prof_pic-480.webp 480w, /assets/img/prof_pic-800.webp 800w, /assets/img/prof_pic-1400.webp 1400w" sizes="(max-width: 600px) 90vw, 320px">
-    <img src="/assets/img/prof_pic.jpeg" class="img-fluid z-depth-1 rounded" alt="prof_pic.jpeg" loading="eager" decoding="async" fetchpriority="high">
-  </source></picture>
-</figure>
-<div class="rectangle"></div>
-      <div style="margin-top: 10px;"></div>
-      <p class="profile-name">
-        <span class="font-weight-bold">Maksim</span> (Max) Zhdanov
-        </p>
-      <div class="description">
-        making sand think
-      </div>
-      <div class="contact-info">
-        <i class="fa fa-envelope"></i>
-        <a href="mailto:maxxxzdn@pm.me">maxxxzdn@pm.me</a>
-      </div>
-
-        <!-- Social -->
-        <div class="social">
-          <div class="contact-icons">
-            <style>
-  .social-icons {
-    display: flex;
-    flex-wrap: nowrap;
-    justify-content: space-between;
-    align-items: center;
-    padding: 20px 0;
-    container-type: inline-size;
-  }
-  .social-icons a {
-    text-decoration: none;
-    color: inherit;
-    line-height: 1;
-  }
-  .social-icons i {
-    /* scale with the profile column, never overflow it */
-    font-size: min(2.8rem, 16cqi);
-  }
-</style>
-
-<div class="social-icons">
-<a href="mailto:%6D%61%78%78%78%7A%64%6E@%70%6D.%6D%65" title="email"><i class="fas fa-envelope"></i></a>
-  <a href="https://scholar.google.com/citations?user=Llnm6XgAAAAJ&amp;hl=en" title="Google Scholar" rel="external nofollow noopener" target="_blank"><i class="ai ai-google-scholar"></i></a>
-  <a href="https://github.com/maxxxzdn" title="GitHub" rel="external nofollow noopener" target="_blank"><i class="fab fa-github"></i></a>
-  <a href="https://www.linkedin.com/in/maxxxzdn" title="LinkedIn" rel="external nofollow noopener" target="_blank"><i class="fab fa-linkedin"></i></a>
-  <a href="https://twitter.com/maxxxzdn" title="Twitter" rel="external nofollow noopener" target="_blank"><i class="fab fa-twitter"></i></a>
-  
-</div>
-          </div>
-
-          <div class="contact-note">
-            Always happy to chat, say hi :)
-
-          </div>
-
-        </div>
-
-    </div>
-  </div>
-  <div class="column2">
-    <div class="scrollable-content">
-      <div class="clearfix">
-        <p>Hi! I am Maksim (for friends Max), welcome to my page :)</p>
-
-<blockquote>
-  <div class="language-python highlighter-rouge">
-<div class="highlight"><pre class="highlight"><code><span class="o">&gt;&gt;&gt;</span> <span class="nf">print</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">status</span><span class="p">)</span>
-</code></pre></div>  </div>
-  <p>intern at Google DeepMind, prev. intern at CuspAI; 4th year PhD student at AMLab.</p>
-  <div class="language-python highlighter-rouge">
-<div class="highlight"><pre class="highlight"><code><span class="o">&gt;&gt;&gt;</span> <span class="nf">print</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">supervisors</span><span class="p">)</span>
-</code></pre></div>  </div>
-  <p>Max Welling and Jan-Willem van de Meent</p>
-  <div class="language-python highlighter-rouge">
-<div class="highlight"><pre class="highlight"><code><span class="o">&gt;&gt;&gt;</span> <span class="nf">print</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">research_interests</span><span class="p">)</span>
-</code></pre></div>  </div>
-  <p>sparse attention; long-context modeling; hardware-aligned architectures; large-scale weather forecasting</p>
-</blockquote>
-
-          </div>
-        </div>
-      
-      <div style="margin-top: 40px;"></div>
-
-      <div style="margin-top: 20px;"></div>
-      <!-- Latest posts -->
-      <h3><a href="/blog/" style="color: inherit;">latest posts</a></h3>
-          <div class="news">
-            <div class="table-responsive">
-              <table class="table table-sm table-borderless">
-              
-                <tr>
-                  <th scope="row">May 2026</th>
-                  <td>
-                    <a class="news-title" href="/blog/triton/">Introduction to Triton</a>
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row">Jun 2025</th>
-                  <td>
-                    <a class="news-title" href="/blog/erwin/">Erwin Transformer</a>
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row">Aug 2024</th>
-                  <td>
-                    <a class="news-title" href="/blog/cscnns/">Clifford-Steerable CNNs</a>
-                  </td>
-                </tr>
-              </table>
-            </div>
-          </div>
-
-
-      <div style="margin-top: 20px;"></div>
-      <!-- Selected papers -->
-      <h3><a href="/publications/" style="color: inherit;">selected publications</a></h3>
-<div class="publications">
-  <ol class="bibliography">
-<li>
-<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-
-<!-- _layouts/bib.html -->
-      <div class="row">
-        <div class="col-sm-2 preview">
-<figure>
-  <picture>
-    <source type="image/webp" srcset="/assets/img/publication_preview/mosaic-480.webp 480w, /assets/img/publication_preview/mosaic-800.webp 800w, /assets/img/publication_preview/mosaic-1400.webp 1400w" sizes="(max-width: 600px) 90vw, 800px">
-    <img src="/assets/img/publication_preview/mosaic.png" class="preview z-depth-1 rounded" alt="mosaic.png" loading="lazy" decoding="async">
-  </source></picture>
-</figure>
-<abbr class="badge preview-badge">ICML</abbr>
-</div>
-
-        <!-- Entry bib key -->
-        <div id="mosaic" class="col-sm-8">
-        <!-- Title -->
-        <div class="title">(Sparse) Attention to the Details: Preserving Spectral Fidelity in ML-based Weather Forecasting Models</div>
-        <!-- Author -->
-        <div class="author">
-        
-
-        <em>Maksim Zhdanov</em>, Ana Lucic, Max Welling, and
-          <span class="more-authors" title="click to view 1 more author" onclick="
-                var element = $(this);
-                element.attr('title', '');
-                var more_authors_text = element.text() == '1 more author' ? 'Jan-Willem van de Meent' : '1 more author';
-                var cursorPosition = 0;
-                var textAdder = setInterval(function(){
-                  element.text(more_authors_text.substring(0, cursorPosition + 1));
-                  if (++cursorPosition == more_authors_text.length){
-                    clearInterval(textAdder);
-                  }
-              }, '10');
-              ">1 more author</span>
-</div>
-
-        <!-- Journal/Book title and date -->
-        
-        
-        <div class="periodical">
-          <em>ICML 2026, FM4S @ ICLR 2026 (Runner-up Best Paper Award)</em>
-        </div>
-        <div class="periodical">
-          
-        </div>
-
-          <!-- Links/Buttons -->
-          <div class="links">
-            <a class="abstract btn btn-sm z-depth-0" role="button">Abs</a>
-            <a href="http://arxiv.org/abs/2604.16429" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">arXiv</a>
-            <a href="https://arxiv.org/pdf/2604.16429" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">PDF</a>
-            <a href="https://huggingface.co/maxxxzdn/mosaic" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">Code</a>
-            <a href="https://maxxxzdn-mosaic.static.hf.space/index.html" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">Demo</a>
-          </div>
-          
-          <div class="badges">
-          </div>
-
-          <!-- Hidden abstract block -->
-          <div class="abstract hidden">
-            <p>We introduce Mosaic, a probabilistic weather forecasting model that addresses two sources of spectral degradation in ML-based weather prediction: (1) training to predict the ensemble mean deterministically and (2) compressive encoding creating an information bottleneck. Mosaic combines learned functional perturbations for ensemble forecasting with block-sparse attention, a hardware-aligned formulation that shares keys and values across spatially adjacent queries, enabling each block to dynamically attend to the most relevant regions. By capturing arbitrarily long-range dependencies at linear cost, Mosaic processes high-resolution weather data without compression. Mosaic at 1.5° resolution matches or outperforms models trained on 0.25° data, with individual ensemble members exhibiting near-perfect spectral alignment across all resolved frequencies.</p>
-          </div>
+    <div class="pub row hl">
+      <div class="thumb"><img src="/img/pub/mspt.webp" width="560" height="433" alt="" loading="lazy"><span class="badge">CVPR (highlight)</span></div>
+      <div class="info">
+        <p class="title">MSPT: Efficient Large-Scale Physical Modeling via Parallelized Multi-Scale Attention</p>
+        <p class="authors">Pedro Curvo, Jan-Willem van de Meent, and <u>Maksim Zhdanov</u></p>
+        <p class="venue">CVPR 2026 (highlight)</p>
+        <div class="links">
+          <input type="checkbox" id="abs4" aria-label="Show abstract"><label for="abs4">abs</label>
+          <a href="https://arxiv.org/abs/2512.01738">arxiv</a>
+          <a href="https://arxiv.org/pdf/2512.01738">pdf</a>
+          <a href="https://github.com/pedrocurvo/mspt">code</a>
+          <p class="abs">A key scalability challenge in neural solvers for industrial-scale physics simulations is efficiently capturing both fine-grained local interactions and long-range global dependencies across millions of spatial elements. We introduce the Multi-Scale Patch Transformer (MSPT), an architecture that combines local point attention within patches with global attention to coarse patch-level representations. To partition the input domain into spatially-coherent patches, we employ ball trees, which handle irregular geometries efficiently. This dual-scale design enables MSPT to scale to millions of points on a single GPU. We validate our method on standard PDE benchmarks (elasticity, plasticity, fluid dynamics, porous flow) and large-scale aerodynamic datasets (ShapeNet-Car, Ahmed-ML), achieving state-of-the-art accuracy with substantially lower memory footprint and computational cost.</p>
         </div>
       </div>
-</li>
-<li>
-<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-
-<!-- _layouts/bib.html -->
-      <div class="row">
-        <div class="col-sm-2 preview">
-<figure>
-  <picture>
-    <source type="image/webp" srcset="/assets/img/publication_preview/mspt-480.webp 480w, /assets/img/publication_preview/mspt-800.webp 800w, /assets/img/publication_preview/mspt-1400.webp 1400w" sizes="(max-width: 600px) 90vw, 800px">
-    <img src="/assets/img/publication_preview/mspt.png" class="preview z-depth-1 rounded" alt="mspt.png" loading="lazy" decoding="async">
-  </source></picture>
-</figure>
-<abbr class="badge preview-badge">CVPR (highlight)</abbr>
-</div>
-
-        <!-- Entry bib key -->
-        <div id="pedro2025mspt" class="col-sm-8">
-        <!-- Title -->
-        <div class="title">MSPT: Efficient Large-Scale Physical Modeling via Parallelized Multi-Scale Attention</div>
-        <!-- Author -->
-        <div class="author">
-        
-
-        Pedro Curvo, Jan-Willem van de Meent, and <em>Maksim Zhdanov</em>
-</div>
-
-        <!-- Journal/Book title and date -->
-        
-        
-        <div class="periodical">
-          <em>CVPR 2026 (highlight)</em>
-        </div>
-        <div class="periodical">
-          
-        </div>
-
-          <!-- Links/Buttons -->
-          <div class="links">
-            <a class="abstract btn btn-sm z-depth-0" role="button">Abs</a>
-            <a href="http://arxiv.org/abs/2512.01738" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">arXiv</a>
-            <a href="https://arxiv.org/pdf/2512.01738" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">PDF</a>
-            <a href="https://github.com/pedrocurvo/mspt" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">Code</a>
-          </div>
-          
-          <div class="badges">
-          </div>
-
-          <!-- Hidden abstract block -->
-          <div class="abstract hidden">
-            <p>A key scalability challenge in neural solvers for industrial-scale physics simulations is efficiently capturing both fine-grained local interactions and long-range global dependencies across millions of spatial elements. We introduce the Multi-Scale Patch Transformer (MSPT), an architecture that combines local point attention within patches with global attention to coarse patch-level representations. To partition the input domain into spatially-coherent patches, we employ ball trees, which handle irregular geometries efficiently. This dual-scale design enables MSPT to scale to millions of points on a single GPU. We validate our method on standard PDE benchmarks (elasticity, plasticity, fluid dynamics, porous flow) and large-scale aerodynamic datasets (ShapeNet-Car, Ahmed-ML), achieving state-of-the-art accuracy with substantially lower memory footprint and computational cost.</p>
-          </div>
-        </div>
-      </div>
-</li>
-<li>
-<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-
-<!-- _layouts/bib.html -->
-      <div class="row">
-        <div class="col-sm-2 preview">
-<figure>
-  <picture>
-    <source type="image/webp" srcset="/assets/img/publication_preview/erwin-480.webp 480w, /assets/img/publication_preview/erwin-800.webp 800w, /assets/img/publication_preview/erwin-1400.webp 1400w" sizes="(max-width: 600px) 90vw, 800px">
-    <img src="/assets/img/publication_preview/erwin.jpg" class="preview z-depth-1 rounded" alt="erwin.jpg" loading="lazy" decoding="async">
-  </source></picture>
-</figure>
-<abbr class="badge preview-badge">ICML</abbr>
-</div>
-
-        <!-- Entry bib key -->
-        <div id="zhdanov2025erwintreebasedhierarchicaltransformer" class="col-sm-8">
-        <!-- Title -->
-        <div class="title">Erwin: A Tree-based Hierarchical Transformer for Large-scale Physical Systems</div>
-        <!-- Author -->
-        <div class="author">
-        
-
-        <em>Maksim Zhdanov</em>, Max Welling, and Jan-Willem van de Meent</div>
-
-        <!-- Journal/Book title and date -->
-        
-        
-        <div class="periodical">
-          <em>ICML 2025</em>
-        </div>
-        <div class="periodical">
-          
-        </div>
-
-          <!-- Links/Buttons -->
-          <div class="links">
-            <a class="abstract btn btn-sm z-depth-0" role="button">Abs</a>
-            <a href="http://arxiv.org/abs/2502.17019" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">arXiv</a>
-            <a href="https://arxiv.org/pdf/2502.17019.pdf" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">PDF</a>
-            <a href="/blog/erwin/" class="btn btn-sm z-depth-0" role="button">Blog</a>
-            <a href="https://github.com/maxxxzdn/erwin" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">Code</a>
-          </div>
-          
-          <div class="badges">
-          </div>
-
-          <!-- Hidden abstract block -->
-          <div class="abstract hidden">
-            <p>Large-scale physical systems defined on irregular grids pose significant scalability challenges for deep learning methods, especially in the presence of long-range interactions and multi-scale coupling. Traditional approaches that compute all pairwise interactions, such as attention, become computationally prohibitive as they scale quadratically with the number of nodes. We present Erwin, a hierarchical transformer inspired by methods from computational many-body physics, which combines the efficiency of tree-based algorithms with the expressivity of attention mechanisms. Erwin employs ball tree partitioning to organize computation, which enables linear-time attention by processing nodes in parallel within local neighborhoods of fixed size. Through progressive coarsening and refinement of the ball tree structure, complemented by a novel cross-ball interaction mechanism, it captures both fine-grained local details and global features. We demonstrate Erwin’s effectiveness across multiple domains, including cosmology, molecular dynamics, and particle fluid dynamics, where it consistently outperforms baseline methods both in accuracy and computational efficiency.</p>
-          </div>
-        </div>
-      </div>
-</li>
-</ol>
-</div>
-
-      <!-- News -->
-      <h3><a href="/news/" style="color: inherit;">news</a></h3>
-          <div class="news">
-            <div class="table-responsive">
-              <table class="table table-sm table-borderless">
-                <tr>
-                  <th scope="row">Sep 2026</th>
-                  <td>
-                    [🥳 Papers accepted] Two papers were <code class="language-plaintext highlighter-rouge">accepted</code> to NeurIPS 2026: <a href="https://arxiv.org/abs/2605.10302" rel="external nofollow noopener" target="_blank">Follow the Mean</a> and <a href="https://arxiv.org/abs/2607.19378" rel="external nofollow noopener" target="_blank">HyenaND</a>!
-
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row">Jun 2026</th>
-                  <td>
-                    I started my internship at Google DeepMind 🚀
-
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row">May 2026</th>
-                  <td>
-                    [🥳 Paper accepted] Mosaic was accepted to ICML 2026! See the <a href="https://x.com/maxxxzdn/status/2057026766380659085" rel="external nofollow noopener" target="_blank">twitter thread</a> for details and a demo.
-
-                  </td>
-                </tr>
-              </table>
-            </div>
-          </div>
-
-    </div>
-</article>
     </div>
 
-    <!-- Footer -->
+    <div class="pub row hl">
+      <div class="thumb"><img src="/img/pub/erwin.webp" width="560" height="452" alt="" loading="lazy"><span class="badge">ICML</span></div>
+      <div class="info">
+        <p class="title">Erwin: A Tree-based Hierarchical Transformer for Large-scale Physical Systems</p>
+        <p class="authors"><u>Maksim Zhdanov</u>, Max Welling, and Jan-Willem van de Meent</p>
+        <p class="venue">ICML 2025</p>
+        <div class="links">
+          <input type="checkbox" id="abs8" aria-label="Show abstract"><label for="abs8">abs</label>
+          <a href="https://arxiv.org/abs/2502.17019">arxiv</a>
+          <a href="https://arxiv.org/pdf/2502.17019.pdf">pdf</a>
+          <a href="/blog/erwin/">blog</a>
+          <a href="https://github.com/maxxxzdn/erwin">code</a>
+          <p class="abs">Large-scale physical systems defined on irregular grids pose significant scalability challenges for deep learning methods, especially in the presence of long-range interactions and multi-scale coupling. Traditional approaches that compute all pairwise interactions, such as attention, become computationally prohibitive as they scale quadratically with the number of nodes. We present Erwin, a hierarchical transformer inspired by methods from computational many-body physics, which combines the efficiency of tree-based algorithms with the expressivity of attention mechanisms. Erwin employs ball tree partitioning to organize computation, which enables linear-time attention by processing nodes in parallel within local neighborhoods of fixed size. Through progressive coarsening and refinement of the ball tree structure, complemented by a novel cross-ball interaction mechanism, it captures both fine-grained local details and global features. We demonstrate Erwin's effectiveness across multiple domains, including cosmology, molecular dynamics, and particle fluid dynamics, where it consistently outperforms baseline methods both in accuracy and computational efficiency.</p>
+        </div>
+      </div>
+    </div>
 
-    <!-- JavaScripts -->
-    <!-- jQuery -->
-  <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+    <h2><a href="/news/">news</a></h2>
+    <table class="rows">
+      <tr><th>Sep 2026</th><td>[🥳 Papers accepted] Two papers were <code>accepted</code> to NeurIPS 2026: <a href="https://arxiv.org/abs/2605.10302">Follow the Mean</a> and <a href="https://arxiv.org/abs/2607.19378">HyenaND</a>!</td></tr>
+      <tr><th>Jun 2026</th><td>I started my internship at Google DeepMind 🚀</td></tr>
+      <tr><th>May 2026</th><td>[🥳 Paper accepted] Mosaic was accepted to ICML 2026! See the <a href="https://x.com/maxxxzdn/status/2057026766380659085">twitter thread</a> for details and a demo.</td></tr>
+    </table>
+  </article>
+</main>
 
-    <!-- Bootsrap & MDB scripts -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/js/bootstrap.bundle.min.js" integrity="sha256-fgLAgv7fyCGopR/gBNq2iW3ZKIdqIcyshnUULC4vex8=" crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/js/mdb.min.js" integrity="sha256-NdbiivsvWt7VYCt6hYNT3h/th9vSTL4EDWeGs5SN3DA=" crossorigin="anonymous"></script>
+<script src="/pubs.js" defer></script>
 
-    <!-- Masonry & imagesLoaded -->
-  <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@4.1.4/imagesloaded.pkgd.min.js" integrity="sha256-lqvxZrPLtfffUl2G/e7szqSvPBILGbwmsGE1MKlOi0Q=" crossorigin="anonymous"></script>
-  <script defer src="/assets/js/masonry.js" type="text/javascript"></script>
-    
-  <!-- Medium Zoom JS -->
-  <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.0.8/dist/medium-zoom.min.js" integrity="sha256-7PhEpEWEW0XXQ0k6kQrPKwuoIomz8R8IYyuU1Qew4P8=" crossorigin="anonymous"></script>
-  <script defer src="/assets/js/zoom.js"></script><!-- Load Common JS -->
-  <script defer src="/assets/js/common.js"></script>
-  <script defer src="/assets/js/copy_code.js" type="text/javascript"></script>
-  <script defer src="/assets/js/profile_switcher.js"></script>
-
-    
-
-    <!-- MathJax -->
-  <script type="text/javascript">
-    window.MathJax = {
-      tex: {
-        tags: 'ams',
-        inlineMath: [['$', '$'], ['\\(', '\\)']],
-        displayMath: [['$$', '$$'], ['\\[', '\\]']],
-        processEscapes: true,
-        processEnvironments: true
-      }
-    };
-  </script>
-  <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.0/es5/tex-mml-chtml.js"></script>
-
-    
-    
-
-<!-- Scrolling Progress Bar -->
-<script type="text/javascript">
-  /*
-   * This JavaScript code has been adapted from the article 
-   * https://css-tricks.com/reading-position-indicator/ authored by Pankaj Parashar, 
-   * published on the website https://css-tricks.com on the 7th of May, 2014.
-   * Couple of changes were made to the original code to make it compatible 
-   * with the `al-foio` theme.
-   */
-  const progressBar = $("#progress");
-  /*
-   * We set up the bar after all elements are done loading.
-   * In some cases, if the images in the page are larger than the intended
-   * size they'll have on the page, they'll be resized via CSS to accomodate
-   * the desired size. This mistake, however, breaks the computations as the
-   * scroll size is computed as soon as the elements finish loading.
-   * To account for this, a minimal delay was introduced before computing the
-   * values.
-   */
-  window.onload = function () {
-    setTimeout(progressBarSetup, 50);
-  };
-  /*
-   * We set up the bar according to the browser.
-   * If the browser supports the progress element we use that.
-   * Otherwise, we resize the bar thru CSS styling
-   */
-  function progressBarSetup() {
-    if ("max" in document.createElement("progress")) {
-      initializeProgressElement();
-      $(document).on("scroll", function() {
-        progressBar.attr({ value: getCurrentScrollPosition() });
-      });
-      $(window).on("resize", initializeProgressElement);
-    } else {
-      resizeProgressBar();
-      $(document).on("scroll", resizeProgressBar);
-      $(window).on("resize", resizeProgressBar);
-    }
-  }
-  /*
-   * The vertical scroll position is the same as the number of pixels that
-   * are hidden from view above the scrollable area. Thus, a value > 0 is
-   * how much the user has scrolled from the top
-   */
-  function getCurrentScrollPosition() {
-    return $(window).scrollTop();
-  }
-
-  function initializeProgressElement() {
-    let navbarHeight = $("#navbar").outerHeight(true);
-    $("body").css({ "padding-top": navbarHeight });
-    $("progress-container").css({ "padding-top": navbarHeight });
-    progressBar.css({ top: navbarHeight });
-    progressBar.attr({
-      max: getDistanceToScroll(),
-      value: getCurrentScrollPosition(),
-    });
-  }
-  /*
-   * The offset between the html document height and the browser viewport
-   * height will be greater than zero if vertical scroll is possible.
-   * This is the distance the user can scroll
-   */
-  function getDistanceToScroll() {
-    return $(document).height() - $(window).height();
-  }
-
-  function resizeProgressBar() {
-    progressBar.css({ width: getWidthPercentage() + "%" });
-  }
-  // The scroll ratio equals the percentage to resize the bar
-  function getWidthPercentage() {
-    return (getCurrentScrollPosition() / getDistanceToScroll()) * 100;
-  }
-</script>
-
-  </body>
+</body>
 </html>
