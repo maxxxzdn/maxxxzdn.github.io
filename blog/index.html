@@ -1,164 +1,69 @@
----
-layout: page
-title: blog
-description: spilling high-value tokens
-nav: false
-pagination:
-  enabled: true
-  collection: posts
-  permalink: /page/:num/
-  per_page: 5
-  sort_field: date
-  sort_reverse: true
-  trail:
-    before: 1 # The number of links before the current page
-    after: 3  # The number of links after the current page
----
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>blog | Maksim (Max) Zhdanov</title>
+<meta name="description" content="spilling high-value tokens">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
 
-<style>
-  .post {
-    margin-left: 0%;
-    width: 100%;
-    max-width: auto;
-  }
+<nav>
+  <a href="/" class="brand"><b>Maksim</b> Zhdanov</a>
+  <a href="/">about</a>
+  <a href="/blog/" aria-current="page">blog</a>
+  <a href="/publications/">publications</a>
+  <a href="/repositories/">repositories</a>
+  <a href="/assets/pdf/cv.pdf" class="sep">cv</a>
+</nav>
 
-  .post-list {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr); /* Changed to 1fr for more flexibility */
-    grid-gap: 20px;
-  }
+<main class="page">
+  <h1 class="plain">blog</h1>
+  <p class="sub">spilling high-value tokens</p>
 
-  .post-list li {
-    background-color: var(--global-card-bg-color);
-    border-radius: 10px;
-    padding: 20px;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-  }
+  <ul class="cards">
+    <li>
+      <a href="/blog/triton/">
+        <h2>Introduction to Triton</h2>
+        <div class="fig"><img src="/img/blog/triton.webp" width="711" height="400" alt="Introduction to Triton" loading="lazy"></div>
+        <p>GPU basics, kernel fusion, and a step-by-step implementation of Flash Attention in Triton.</p>
+        <p class="meta">45 min read &nbsp;·&nbsp; May 14, 2026</p>
+      </a>
+      <p class="tags"><span>2026</span> <span>#triton</span> <span>#GPU</span> <span>#flash-attention</span></p>
+    </li>
 
-  /* Adjusted breakpoint and added a medium screen size breakpoint */
-  @media (max-width: 768px) {
-    .post-list {
-      grid-template-columns: 1fr; /* 1 column taking full width for narrow screens */
-    }
-  }
+    <li>
+      <a href="/blog/erwin/">
+        <h2>Erwin Transformer</h2>
+        <div class="fig"><img src="/img/blog/erwin.webp" width="496" height="400" alt="Erwin Transformer" loading="lazy"></div>
+        <p>We can organize irregular data (point clouds, meshes) using ball trees to enable sub-quadratic (sparse) attention. Fast and expressive!</p>
+        <p class="meta">10 min read &nbsp;·&nbsp; June 13, 2025</p>
+      </a>
+      <p class="tags"><span>2025</span> <span>#attention</span> <span>#trees</span></p>
+    </li>
 
-  .image-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  height: 200px; /* Fixed height */
-  background-color: white; /* White background for padding */
-  overflow: hidden;
-  border-radius: 10px; /* Moved border-radius here */
-  margin-top: 10px;
-  margin-bottom: 15px;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-}
+    <li>
+      <a href="/blog/cscnns.html">
+        <h2>Clifford-Steerable CNNs</h2>
+        <div class="fig"><img src="/img/blog/cscnn.webp" width="647" height="400" alt="Clifford-Steerable CNNs" loading="lazy"></div>
+        <p>Using Clifford algebra allows us to generalize E(n)-equivariant CNNs to E(p,q), which now includes isometries of spacetime!</p>
+        <p class="meta">10 min read &nbsp;·&nbsp; August 6, 2024</p>
+      </a>
+      <p class="tags"><span>2024</span> <span>#equivariance</span> <span>#cliffordalgerba</span></p>
+    </li>
 
-.post-image {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-  border-radius: 0; /* Removed border-radius from image */
-}
-
-.post-link {
-  text-decoration: none;
-  color: inherit;
-  display: block;
-}
-
-.post-link:hover {
-  text-decoration: none;
-  color: inherit;
-}
-</style>
-  
-  <!-- page.html -->
-<div class="post">
-  {% if site.display_tags %}
-  <div class="tag-list">
-    <ul class="p-0 m-0">
-      {% for tag in site.display_tags %}
-        <li>
-          <i class="fas fa-hashtag fa-sm"></i> <a href="{{ tag | slugify | prepend: '/blog/tag/' | relative_url }}">{{ tag }}</a>
-        </li>
-        {% unless forloop.last %}
-          <p>&bull;</p>
-        {% endunless %}
-      {% endfor %}
-    </ul>
-  </div>
-  {% endif %}
-
-  <ul class="post-list">
-    {% for post in paginator.posts %}
-      {% assign year = post.date | date: "%Y" %}
-      {% assign tags = post.tags | join: "" %}
-      {% assign categories = post.categories | join: "" %}
-      <li>
-        <!-- Handle different redirect scenarios -->
-        {% if post.redirect == blank %}
-          <!-- No redirect - use normal post URL -->
-          <a href="{{ post.url | prepend: site.baseurl }}" class="post-link">
-        {% else %}
-          {% if post.redirect contains '://' %}
-            <!-- External redirect -->
-            <a href="{{ post.redirect }}" target="_blank" class="post-link">
-          {% else %}
-            <!-- Internal redirect -->
-            <a href="{{ post.redirect | relative_url }}" class="post-link">
-          {% endif %}
-        {% endif %}
-        
-          <h4>
-            {{ post.title }}
-            {% if post.redirect != blank and post.redirect contains '://' %}
-              <svg width="1rem" height="1rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" style="display: inline; margin-left: 5px;">
-                <path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path>
-              </svg>
-            {% endif %}
-          </h4>
-  
-          {% if post.image %}
-          <div class="image-container">
-            <img class="post-image" src="{{ post.image | prepend: '/assets/blog_heads/' }}" alt="{{ post.title }}">
-          </div>
-          {% endif %}
-  
-          <p>{{ post.description }}</p>
-          <p class="post-meta">
-            {{ post.read_time }} min read &nbsp; &middot; &nbsp;
-            {{ post.date | date: '%B %-d, %Y' }}
-            {%- if post.external_source %}
-            &nbsp; &middot; &nbsp; {{ post.external_source }}
-            {%- endif %}
-          </p>
-
-          <p class="post-tags">
-            <a href="{{ year | prepend: '/blog/' | prepend: site.baseurl}}">
-              <i class="fas fa-calendar fa-sm"></i> {{ year }} </a>
-
-            {% if tags != "" %}
-              {% for tag in post.tags %}
-              <a href="{{ tag | slugify | prepend: '/blog/tag/' | prepend: site.baseurl}}">
-                <i class="fas fa-hashtag fa-sm"></i> {{ tag }}</a>
-                {% endfor %}
-            {% endif %}
-
-            {% if categories != "" %}
-              {% for category in post.categories %}
-              <a href="{{ category | slugify | prepend: '/blog/category/' | prepend: site.baseurl}}">
-                <i class="fas fa-tag fa-sm"></i> {{ category }}</a>
-                {% endfor %}
-            {% endif %}
-          </p>
-        </a>
-      </li>
-    {% endfor %}
+    <li>
+      <a href="/blog/implicit_kernels.html">
+        <h2>Implicit Steerable Kernels</h2>
+        <div class="fig"><img src="/img/blog/kernels.webp" width="720" height="366" alt="Implicit Steerable Kernels" loading="lazy"></div>
+        <p>Using implicit parameterization of G-steerable kernels to simplify designing steerable CNNs. Let me show you how.</p>
+        <p class="meta">10 min read &nbsp;·&nbsp; October 9, 2023</p>
+      </a>
+      <p class="tags"><span>2023</span> <span>#equivariance</span> <span>#steerableCNNs</span></p>
+    </li>
   </ul>
+</main>
 
-  {% include pagination.html %}
-
-</div>
+</body>
+</html>

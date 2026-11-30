@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>publications | Maksim (Max) Zhdanov</title>
+<meta name="description" content="Publications of Maksim (Max) Zhdanov.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<nav>
+  <a href="/" class="brand"><b>Maksim</b> Zhdanov</a>
+  <a href="/">about</a>
+  <a href="/blog/">blog</a>
+  <a href="/publications/" aria-current="page">publications</a>
+  <a href="/repositories/">repositories</a>
+  <a href="/assets/pdf/cv.pdf" class="sep">cv</a>
+</nav>
+
+<main class="page">
+  <h1 class="plain">publications</h1>
+  <p class="sub">tokens of ever-increasing value</p>
+
+  <h2>2026</h2>
+
+  <div class="pub row">
+    <div class="thumb"><img src="/img/pub/hyenaMD.webp" width="560" height="196" alt="" loading="lazy"><span class="badge">NeurIPS</span></div>
+    <div class="info">
+      <p class="title">Native Multi-Dimensional Subquadratic Operators via Input Dependent Long Convolutions</p>
+      <p class="authors">David R. Wessels, Farhad Ramezanghorbani, Alireza Moradzadeh, and <span class="more"><input type="checkbox" id="more1" aria-label="Show all authors"><label for="more1">9 more authors</label><span>David W. Romero, Olivia Viessmann, <u>Maksim Zhdanov</u>, John St. John, Ken Janik, David M. Knigge, Yucheng Tang, Erik J. Bekkers, Saee Gopal Paliwal</span></span></p>
+      <p class="venue">NeurIPS 2026</p>
+      <div class="links">
+        <input type="checkbox" id="abs1" aria-label="Show abstract"><label for="abs1">abs</label>
+        <a href="https://arxiv.org/abs/2607.19378">arxiv</a>
+        <a href="https://arxiv.org/pdf/2607.19378">pdf</a>
+        <p class="abs">Subquadratic alternatives to attention require compromises when applied to multi-dimensional data: standard convolutions lack global receptive fields and input dependency, while recurrent models require rasterizing data such as images, volumes, and partial differential equation (PDE) into an ad-hoc 1D scan order that violates their spatial structure. We introduce HyenaND, a subquadratic, global, input-dependent operator that acts directly on the native geometry of multidimensional data through convolutions with implicitly parametrized global, input-dependent multi-dimensional convolutional kernels. Our CUDA implementation, nSubQ, fuses the FFT-convolution path to turn HyenaND's O(L log L) scaling into wall-clock speedups. Across long-context genomics, computer vision, medical imaging, and PDE modeling, pure HyenaND stacks match the accuracy of strong attention baselines, while hybrid configurations that interleave HyenaND and attention layers outperform both pure attention and strong recurrence-based hybrids.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="pub row">
+    <div class="thumb"><img src="/img/pub/ftm.webp" width="560" height="355" alt="" loading="lazy"><span class="badge">NeurIPS</span></div>
+    <div class="info">
+      <p class="title">Follow the Mean: Reference-Guided Flow Matching</p>
+      <p class="authors">Pedro M. P. Curvo, <u>Maksim Zhdanov</u>, Floor Eijkelboom, and <span class="more"><input type="checkbox" id="more2" aria-label="Show all authors"><label for="more2">1 more author</label><span>Jan-Willem van de Meent</span></span></p>
+      <p class="venue">NeurIPS 2026</p>
+      <div class="links">
+        <input type="checkbox" id="abs2" aria-label="Show abstract"><label for="abs2">abs</label>
+        <a href="https://arxiv.org/abs/2605.10302">arxiv</a>
+        <a href="https://arxiv.org/pdf/2605.10302">pdf</a>
+        <p class="abs">We propose a novel control mechanism for generative models based on flow matching that operates through example adaptation rather than fine-tuning. Our key insight is that the velocity field is solely governed by a conditional endpoint mean; shifting this mean shifts the flow itself. We introduce two implementations: (1) Reference-Mean Guidance, a training-free approach that applies closed-form corrections to a frozen FLUX.2-klein model, enabling control over color, identity, style, and structure without modifying prompts, seeds, or weights; and (2) Semi-Parametric Guidance, an amortized version using a learned residual refiner that matches performance benchmarks while allowing runtime reference set swapping. Our work demonstrates that generative models can adapt dynamically through data selection rather than parameter updates, pointing toward a broader paradigm in generative AI development.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="pub row hl">
+    <div class="thumb"><img src="/img/pub/mosaic.webp" width="560" height="478" alt="" loading="lazy"><span class="badge">ICML</span></div>
+    <div class="info">
+      <p class="title">(Sparse) Attention to the Details: Preserving Spectral Fidelity in ML-based Weather Forecasting Models</p>
+      <p class="authors"><u>Maksim Zhdanov</u>, Ana Lucic, Max Welling, and <span class="more"><input type="checkbox" id="more3" aria-label="Show all authors"><label for="more3">1 more author</label><span>Jan-Willem van de Meent</span></span></p>
+      <p class="venue">ICML 2026, FM4S @ ICLR 2026 (Runner-up Best Paper Award)</p>
+      <div class="links">
+        <input type="checkbox" id="abs3" aria-label="Show abstract"><label for="abs3">abs</label>
+        <a href="https://arxiv.org/abs/2604.16429">arxiv</a>
+        <a href="https://arxiv.org/pdf/2604.16429">pdf</a>
+        <a href="https://huggingface.co/maxxxzdn/mosaic">code</a>
+        <a href="https://maxxxzdn-mosaic.static.hf.space/index.html">demo</a>
+        <p class="abs">We introduce Mosaic, a probabilistic weather forecasting model that addresses two sources of spectral degradation in ML-based weather prediction: (1) training to predict the ensemble mean deterministically and (2) compressive encoding creating an information bottleneck. Mosaic combines learned functional perturbations for ensemble forecasting with block-sparse attention, a hardware-aligned formulation that shares keys and values across spatially adjacent queries, enabling each block to dynamically attend to the most relevant regions. By capturing arbitrarily long-range dependencies at linear cost, Mosaic processes high-resolution weather data without compression. Mosaic at 1.5° resolution matches or outperforms models trained on 0.25° data, with individual ensemble members exhibiting near-perfect spectral alignment across all resolved frequencies.</p>
+      </div>
+    </div>
+  </div>
+
+  <h2>2025</h2>
+
+  <div class="pub row hl">
+    <div class="thumb"><img src="/img/pub/mspt.webp" width="560" height="433" alt="" loading="lazy"><span class="badge">CVPR (highlight)</span></div>
+    <div class="info">
+      <p class="title">MSPT: Efficient Large-Scale Physical Modeling via Parallelized Multi-Scale Attention</p>
+      <p class="authors">Pedro Curvo, Jan-Willem van de Meent, and <u>Maksim Zhdanov</u></p>
+      <p class="venue">CVPR 2026 (highlight)</p>
+      <div class="links">
+        <input type="checkbox" id="abs4" aria-label="Show abstract"><label for="abs4">abs</label>
+        <a href="https://arxiv.org/abs/2512.01738">arxiv</a>
+        <a href="https://arxiv.org/pdf/2512.01738">pdf</a>
+        <a href="https://github.com/pedrocurvo/mspt">code</a>
+        <p class="abs">A key scalability challenge in neural solvers for industrial-scale physics simulations is efficiently capturing both fine-grained local interactions and long-range global dependencies across millions of spatial elements. We introduce the Multi-Scale Patch Transformer (MSPT), an architecture that combines local point attention within patches with global attention to coarse patch-level representations. To partition the input domain into spatially-coherent patches, we employ ball trees, which handle irregular geometries efficiently. This dual-scale design enables MSPT to scale to millions of points on a single GPU. We validate our method on standard PDE benchmarks (elasticity, plasticity, fluid dynamics, porous flow) and large-scale aerodynamic datasets (ShapeNet-Car, Ahmed-ML), achieving state-of-the-art accuracy with substantially lower memory footprint and computational cost.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="pub row">
+    <div class="thumb"><img src="/img/pub/adaquant.webp" width="560" height="317" alt="" loading="lazy"><span class="badge">TMLR</span></div>
+    <div class="info">
+      <p class="title">Adaptive Mesh Quantization for Neural PDE Solvers</p>
+      <p class="authors">Winfried van den Dool, <u>Maksim Zhdanov</u>, Yuki Asano, and <span class="more"><input type="checkbox" id="more5" aria-label="Show all authors"><label for="more5">1 more author</label><span>Max Welling</span></span></p>
+      <p class="venue">TMLR</p>
+      <div class="links">
+        <input type="checkbox" id="abs5" aria-label="Show abstract"><label for="abs5">abs</label>
+        <a href="https://arxiv.org/abs/2511.18474">arxiv</a>
+        <a href="https://openreview.net/pdf?id=NN17y897WG">pdf</a>
+        <a href="https://github.com/Winfriedvdd/AMQ">code</a>
+        <p class="abs">Physical systems commonly exhibit spatially varying complexity, presenting a significant challenge for neural PDE solvers. While Graph Neural Networks can handle the irregular meshes required for complex geometries and boundary conditions, they still apply uniform computational effort across all nodes regardless of the underlying physics complexity. This leads to inefficient resource allocation where computationally simple regions receive the same treatment as complex phenomena. We address this challenge by introducing Adaptive Mesh Quantization: spatially adaptive quantization across mesh node, edge and cluster features, dynamically adjusting the bit-width used by a quantized model. We propose an adaptive bit-width allocation strategy driven by a lightweight auxiliary model that identifies high-loss regions in the input mesh. This enables dynamic resource distribution in the main model, where regions of higher difficulty are allocated increased bit-width, optimizing computational resource utilization. We demonstrate our framework's effectiveness by integrating it with two state-of-the-art models, MP-PDE and GraphViT, to evaluate performance across multiple tasks: 2D Darcy flow, large-scale unsteady fluid dynamics in 2D, steady-state Navier–Stokes simulations in 3D, and a 2D hyper-elasticity problem. Our framework demonstrates consistent Pareto improvements over uniformly quantized baselines, yielding up to 50\% improvements in performance at the same cost.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="pub row">
+    <div class="thumb"><img src="/img/pub/ccscnn.webp" width="560" height="301" alt="" loading="lazy"><span class="badge">ICML</span></div>
+    <div class="info">
+      <p class="title">Conditional Clifford-Steerable CNNs with Complete Kernel Basis for PDE Modeling</p>
+      <p class="authors">Bálint László Szarvas and <u>Maksim Zhdanov</u></p>
+      <p class="venue">ICML 2026, AI4Science @ NeurIPS 2025</p>
+      <div class="links">
+        <input type="checkbox" id="abs6" aria-label="Show abstract"><label for="abs6">abs</label>
+        <a href="https://arxiv.org/abs/2510.14007">arxiv</a>
+        <a href="https://arxiv.org/pdf/2510.14007.pdf">pdf</a>
+        <a href="https://github.com/maxxxzdn/clifford-group-equivariant-cnns">code</a>
+        <p class="abs">Clifford-Steerable CNNs (CSCNNs) provide a unified framework that allows incorporating equivariance to arbitrary pseudo-Euclidean groups, including isometries of Euclidean space and Minkowski spacetime. In this work, we demonstrate that the kernel basis of CSCNNs is not complete, thus limiting the model expressivity. To address this issue, we propose Conditional Clifford-Steerable Kernels, which augment the kernels with equivariant representations computed from the input feature field. We derive the equivariance constraint for these input-dependent kernels and show how it can be solved efficiently via implicit parameterization. We empirically demonstrate an improved expressivity of the resulting framework on multiple PDE forecasting tasks, including fluid dynamics and relativistic electrodynamics, where our method consistently outperforms baseline methods.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="pub row">
+    <div class="thumb"><img src="/img/pub/bsa.webp" width="560" height="396" alt="" loading="lazy"><span class="badge">LCFM @ ICML</span></div>
+    <div class="info">
+      <p class="title">BSA: Ball Sparse Attention for Large-scale Geometries</p>
+      <p class="authors">Catalin E. Brita, Hieu Nguyen, Lohithsai Yadala Chanchu, and <span class="more"><input type="checkbox" id="more7" aria-label="Show all authors"><label for="more7">2 more authors</label><span>Domonkos Nagy, <u>Maksim Zhdanov</u></span></span></p>
+      <p class="venue">LCFM @ ICML 2025</p>
+      <div class="links">
+        <input type="checkbox" id="abs7" aria-label="Show abstract"><label for="abs7">abs</label>
+        <a href="https://arxiv.org/abs/2506.12541">arxiv</a>
+        <a href="https://arxiv.org/pdf/2506.12541.pdf">pdf</a>
+        <a href="https://github.com/britacatalin/bsa">code</a>
+        <p class="abs">Self-attention scales quadratically with input size, limiting its use for large-scale physical systems. Although sparse attention mechanisms provide a viable alternative, they are primarily designed for regular structures such as text or images, making them inapplicable for irregular geometries. In this work, we present Ball Sparse Attention (BSA), which adapts Native Sparse Attention (NSA) (Yuan et al., 2025) to unordered point sets by imposing regularity using the Ball Tree structure from the Erwin Transformer (Zhdanov et al., 2025). We modify NSA's components to work with ball-based neighborhoods, yielding a global receptive field at sub-quadratic cost. On an airflow pressure prediction task, we achieve accuracy comparable to Full Attention while significantly reducing the theoretical computational complexity.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="pub row hl">
+    <div class="thumb"><img src="/img/pub/erwin.webp" width="560" height="452" alt="" loading="lazy"><span class="badge">ICML</span></div>
+    <div class="info">
+      <p class="title">Erwin: A Tree-based Hierarchical Transformer for Large-scale Physical Systems</p>
+      <p class="authors"><u>Maksim Zhdanov</u>, Max Welling, and Jan-Willem van de Meent</p>
+      <p class="venue">ICML 2025</p>
+      <div class="links">
+        <input type="checkbox" id="abs8" aria-label="Show abstract"><label for="abs8">abs</label>
+        <a href="https://arxiv.org/abs/2502.17019">arxiv</a>
+        <a href="https://arxiv.org/pdf/2502.17019.pdf">pdf</a>
+        <a href="/blog/erwin/">blog</a>
+        <a href="https://github.com/maxxxzdn/erwin">code</a>
+        <p class="abs">Large-scale physical systems defined on irregular grids pose significant scalability challenges for deep learning methods, especially in the presence of long-range interactions and multi-scale coupling. Traditional approaches that compute all pairwise interactions, such as attention, become computationally prohibitive as they scale quadratically with the number of nodes. We present Erwin, a hierarchical transformer inspired by methods from computational many-body physics, which combines the efficiency of tree-based algorithms with the expressivity of attention mechanisms. Erwin employs ball tree partitioning to organize computation, which enables linear-time attention by processing nodes in parallel within local neighborhoods of fixed size. Through progressive coarsening and refinement of the ball tree structure, complemented by a novel cross-ball interaction mechanism, it captures both fine-grained local details and global features. We demonstrate Erwin's effectiveness across multiple domains, including cosmology, molecular dynamics, and particle fluid dynamics, where it consistently outperforms baseline methods both in accuracy and computational efficiency.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="pub row">
+    <div class="thumb"><img src="/img/pub/adsgnn.webp" width="560" height="404" alt="" loading="lazy"><span class="badge">ICLR</span></div>
+    <div class="info">
+      <p class="title">AdS-GNN - a Conformally Equivariant Graph Neural Network</p>
+      <p class="authors"><u>Maksim Zhdanov</u>, Nabil Iqbal, Erik J Bekkers, and <span class="more"><input type="checkbox" id="more9" aria-label="Show all authors"><label for="more9">1 more author</label><span>Patrick Forré</span></span></p>
+      <p class="venue">ICLR 2026, ML4PS @ ICLR 2025 (Spotlight)</p>
+      <div class="links">
+        <input type="checkbox" id="abs9" aria-label="Show abstract"><label for="abs9">abs</label>
+        <a href="https://arxiv.org/abs/2505.12880">arxiv</a>
+        <a href="https://arxiv.org/pdf/2505.12880">pdf</a>
+        <a href="https://github.com/maxxxzdn/adsgnn">code</a>
+        <p class="abs">Conformal symmetries, i.e.\ coordinate transformations that preserve angles, play a key role in many fields, including physics, mathematics, computer vision and (geometric) machine learning. Here we build a neural network that is equivariant under general conformal transformations. To achieve this, we lift data from flat Euclidean space to Anti de Sitter (AdS) space. This allows us to exploit a known correspondence between conformal transformations of flat space and isometric transformations on the AdS space. We then build upon the fact that such isometric transformations have been extensively studied on general geometries in the geometric deep learning literature. We employ message-passing layers conditioned on the proper distance, yielding a computationally efficient framework. We validate our model on tasks from computer vision and statistical physics, demonstrating strong performance, improved generalization capacities, and the ability to extract conformal data such as scaling dimensions from the trained network.</p>
+      </div>
+    </div>
+  </div>
+
+  <h2>2024</h2>
+
+  <div class="pub row">
+    <div class="thumb"><img src="/img/pub/clifford_steerable.webp" width="560" height="347" alt="" loading="lazy"><span class="badge">ICML</span></div>
+    <div class="info">
+      <p class="title">Clifford-Steerable Convolutional Neural Networks</p>
+      <p class="authors"><u>Maksim Zhdanov</u>, David Ruhe, Maurice Weiler, and <span class="more"><input type="checkbox" id="more10" aria-label="Show all authors"><label for="more10">3 more authors</label><span>Ana Lucic, Johannes Brandstetter, Patrick Forré</span></span></p>
+      <p class="venue">ICML 2024</p>
+      <div class="links">
+        <input type="checkbox" id="abs10" aria-label="Show abstract"><label for="abs10">abs</label>
+        <a href="https://arxiv.org/abs/2402.14730">arxiv</a>
+        <a href="https://arxiv.org/pdf/2402.14730.pdf">pdf</a>
+        <a href="/blog/cscnns.html">blog</a>
+        <a href="https://github.com/maxxxzdn/clifford-group-equivariant-cnns">code</a>
+        <p class="abs">We present Clifford-Steerable Convolutional Neural Networks (CS-CNNs), a novel class of<i>E(p, q)</i>-equivariant CNNs. CS-CNNs process multivector fields on pseudo-Euclidean spaces. They cover, for instance,<i>E(3)</i>-equivariance and Poincaré-equivariance on Minkowski spacetime. Our approach is based on an implicit parametrization of<i>O(p,q)</i>-steerable kernels via Clifford group equivariant neural networks. We significantly and consistently outperform baseline methods on fluid dynamics as well as relativistic electrodynamics forecasting tasks.</p>
+      </div>
+    </div>
+  </div>
+
+  <h2>2023</h2>
+
+  <div class="pub row">
+    <div class="thumb"><img src="/img/pub/imp_kernels.webp" width="560" height="555" alt="" loading="lazy"><span class="badge">NeurIPS</span></div>
+    <div class="info">
+      <p class="title">Implicit Neural Convolutional Kernels for Steerable CNNs</p>
+      <p class="authors"><u>Maksim Zhdanov</u>, Nico Hoffmann, and Gabriele Cesa</p>
+      <p class="venue">NeurIPS 2023</p>
+      <div class="links">
+        <input type="checkbox" id="abs11" aria-label="Show abstract"><label for="abs11">abs</label>
+        <a href="https://arxiv.org/abs/2212.06096">arxiv</a>
+        <a href="https://arxiv.org/pdf/2212.06096.pdf">pdf</a>
+        <a href="/blog/implicit_kernels.html">blog</a>
+        <a href="https://github.com/maxxxzdn/implicit-steerable-kernels">code</a>
+        <p class="abs">Steerable convolutional neural networks (CNNs) provide a general framework for building neural networks equivariant to translations and other transformations belonging to an origin-preserving group G, such as reflections and rotations. They rely on standard convolutions with G-steerable kernels obtained by analytically solving the group-specific equivariance constraint imposed onto the kernel space. As the solution is tailored to a particular group G, the implementation of a kernel basis does not generalize to other symmetry transformations, which complicates the development of group equivariant models. We propose using implicit neural representation via multi-layer perceptrons (MLPs) to parameterize G-steerable kernels. The resulting framework offers a simple and flexible way to implement Steerable CNNs and generalizes to any group G for which a G-equivariant MLP can be built. We apply our method to point cloud (ModelNet-40) and molecular data (QM9) and demonstrate a significant improvement in performance compared to standard Steerable CNNs.</p>
+      </div>
+    </div>
+  </div>
+
+  <h2>2022</h2>
+
+  <div class="pub row">
+    <div class="thumb"><img src="/img/pub/gnns.webp" width="560" height="406" alt="" loading="lazy"><span class="badge">ICPR (Oral)</span></div>
+    <div class="info">
+      <p class="title">Investigating Brain Connectivity with Graph Neural Networks and GNNExplainer</p>
+      <p class="authors"><u>Maksim Zhdanov</u>, Saskia Steinmann, and Nico Hoffmann</p>
+      <p class="venue">ICPR 2022</p>
+      <div class="links">
+        <input type="checkbox" id="abs12" aria-label="Show abstract"><label for="abs12">abs</label>
+        <a href="https://arxiv.org/abs/2206.01930">arxiv</a>
+        <a href="https://arxiv.org/pdf/2206.01930.pdf">pdf</a>
+        <a href="https://github.com/maxxxzdn/EEGCN">code</a>
+        <p class="abs">Functional connectivity plays an essential role in modern neuroscience. The modality sheds light on the brain's functional and structural aspects, including mechanisms behind multiple pathologies. One such pathology is schizophrenia which is often followed by auditory verbal hallucinations. The latter is commonly studied by observing functional connectivity during speech processing. In this work, we have made a step toward an in-depth examination of functional connectivity during a dichotic listening task via deep learning for three groups of people: schizophrenia patients with and without auditory verbal hallucinations and healthy controls. We propose a graph neural network-based framework within which we represent EEG data as signals in the graph domain. The framework allows one to 1) predict a brain mental disorder based on EEG recording, 2) differentiate the listening state from the resting state for each group and 3) recognize characteristic task-depending connectivity. Experimental results show that the proposed model can differentiate between the above groups with state-of-the-art performance. Besides, it provides a researcher with meaningful information regarding each group's functional connectivity, which we validated on the current domain knowledge.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="pub row">
+    <div class="thumb"><img src="/img/pub/gisaxs.webp" width="560" height="406" alt="" loading="lazy"><span class="badge">ML4PS@NeurIPS</span></div>
+    <div class="info">
+      <p class="title">Amortized Bayesian Inference of GISAXS Data with Normalizing Flows</p>
+      <p class="authors"><u>Maksim Zhdanov</u>, Lisa Randolph, Thomas Kluge, and <span class="more"><input type="checkbox" id="more13" aria-label="Show all authors"><label for="more13">4 more authors</label><span>Motoaki Nakatsutsumi, Christian Gutt, Marina Ganeva, Nico Hoffmann</span></span></p>
+      <p class="venue">ML4PS@NeurIPS 2022</p>
+      <div class="links">
+        <input type="checkbox" id="abs13" aria-label="Show abstract"><label for="abs13">abs</label>
+        <a href="https://arxiv.org/abs/2210.01543">arxiv</a>
+        <a href="https://arxiv.org/pdf/2210.01543.pdf">pdf</a>
+        <a href="https://github.com/maxxxzdn/gisaxs-reconstruction">code</a>
+        <p class="abs">Grazing-Incidence Small-Angle X-ray Scattering (GISAXS) is a modern imaging technique used in material research to study nanoscale materials. Reconstruction of the parameters of an imaged object imposes an ill-posed inverse problem that is further complicated when only an in-plane GISAXS signal is available. Traditionally used inference algorithms such as Approximate Bayesian Computation (ABC) rely on computationally expensive scattering simulation software, rendering analysis highly time-consuming. We propose a simulation-based framework that combines variational auto-encoders and normalizing flows to estimate the posterior distribution of object parameters given its GISAXS data. We apply the inference pipeline to experimental data and demonstrate that our method reduces the inference cost by orders of magnitude while producing consistent results with ABC.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="pub row">
+    <div class="thumb"><img src="/img/pub/eegvae.webp" width="560" height="406" alt="" loading="lazy"><span class="badge">DGM4MICCAI</span></div>
+    <div class="info">
+      <p class="title">Learning Generative Factors of EEG Data with Variational auto-encoders</p>
+      <p class="authors"><u>Maksim Zhdanov</u>, Saskia Steinmann, and Nico Hoffmann</p>
+      <p class="venue">DGM4MICCAI 2022</p>
+      <div class="links">
+        <input type="checkbox" id="abs14" aria-label="Show abstract"><label for="abs14">abs</label>
+        <a href="https://arxiv.org/abs/2206.01939">arxiv</a>
+        <a href="https://arxiv.org/pdf/2206.01939.pdf">pdf</a>
+        <a href="https://github.com/maxxxzdn/eegVAE">code</a>
+        <p class="abs">Electroencephalography produces high-dimensional, stochastic data from which it might be challenging to extract high-level knowledge about the phenomena of interest. We address this challenge by applying the framework of variational auto-encoders to 1) classify multiple pathologies and 2) recover the neurological mechanisms of those pathologies in a data-driven manner. Our framework learns generative factors of data related to pathologies. We provide an algorithm to decode those factors further and discover how different pathologies affect observed data. We illustrate the applicability of the proposed approach to identifying schizophrenia, either followed or not by auditory verbal hallucinations. We further demonstrate the ability of the framework to learn disease-related mechanisms consistent with current domain knowledge. We also compare the proposed framework with several benchmark approaches and indicate its classification performance and interpretability advantages.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="/pubs.js" defer></script>
+
+</body>
+</html>
