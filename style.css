@@ -69,8 +69,9 @@ h2 a{color:inherit}
 body>nav{position:sticky;top:0;background:var(--bg);z-index:1}
 
 @media(max-width:760px){
-  body>nav{padding:0 1rem;gap:.8rem}
-  main{grid-template-columns:1fr;gap:1rem;padding:1rem 1.2rem 2rem}
+  body>nav{padding:0 .75rem;gap:.6rem;font-size:min(1rem,4.4vw)}
+  body>nav .sep{display:none}
+  main{grid-template-columns:minmax(0,1fr);gap:1rem;padding:1rem 1.2rem 2rem}
   .photo img{width:100%;max-width:340px}
   article{padding-top:0}
 }
@@ -196,3 +197,8 @@ article.post b,article.post strong{font-weight:700}
 /* home page: the selected-publication boxes are 85% of the text column (never narrower than 420px), figure 35% of the box */
 article .pub.row{width:85%;min-width:min(100%,420px)}
 article .pub.row .thumb{max-width:35%}
+@media(max-width:760px){
+  article.post table{display:block;overflow-x:auto}
+  .table-container{flex-direction:column}
+  .table-container>div{min-width:0}
+}
