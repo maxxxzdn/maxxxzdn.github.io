@@ -11,11 +11,15 @@ body>nav a{color:var(--fg)}
 body>nav a[aria-current]{color:var(--accent)}
 body>nav .sep{border-left:1px solid rgba(0,0,0,.1);padding-left:1rem;margin-left:-.3rem}
 
-/* front page: same geometry as the original: photo fixed at x=110, text at x=520, text width = 75vw - 390px */
-main{display:grid;grid-template-columns:340px minmax(0,calc(75vw - 390px));column-gap:70px;margin:0;padding:1.2rem 0 3rem 110px}
-@media(max-width:1000px){main{grid-template-columns:340px minmax(0,1fr);column-gap:2.5rem;padding:1.2rem 2rem 3rem}}
+/* front page: photo centred between the window edge and the separator, text at x=520, text width = 75vw - 390px */
+main{display:grid;grid-template-columns:340px minmax(0,calc(75vw - 355px));column-gap:73px;margin:0;padding:0 0 3rem 72px}
+@media(max-width:1000px){main{grid-template-columns:340px minmax(0,1fr);column-gap:2rem;padding:0 2rem 3rem}}
 aside{align-self:start}
+main>aside{margin-top:1.2rem}
 article{padding-top:2rem}
+/* front page column separator, same line as under the header */
+main:not(.page)>article{border-left:1px solid rgba(0,0,0,.1);padding:3.2rem 0 0 35px}
+@media(max-width:1000px){main:not(.page)>article{padding-left:1.25rem}}
 
 .photo{display:block;cursor:pointer}
 .photo input{position:absolute;opacity:0;pointer-events:none}
@@ -71,9 +75,10 @@ body>nav{position:sticky;top:0;background:var(--bg);z-index:1}
 @media(max-width:760px){
   body>nav{padding:0 .75rem;gap:.6rem;font-size:min(1rem,4.4vw)}
   body>nav .sep{display:none}
-  main{grid-template-columns:minmax(0,1fr);gap:1rem;padding:1rem 1.2rem 2rem}
+  main{grid-template-columns:minmax(0,1fr);gap:1rem;padding:0 1.2rem 2rem}
+  main>aside{margin-top:1rem;justify-self:center;width:100%;max-width:340px}
   .photo img{width:100%;max-width:340px}
-  article{padding-top:0}
+  main:not(.page)>article{border-left:0;border-top:1px solid rgba(0,0,0,.1);padding:1.2rem 0 0}
 }
 
 /* sub-pages */
