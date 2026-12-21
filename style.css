@@ -13,7 +13,7 @@ body>nav .sep{border-left:1px solid rgba(0,0,0,.1);padding-left:1rem;margin-left
 
 /* front page: photo centred between the window edge and the separator, text at x=520, text width = 75vw - 390px */
 main{display:grid;grid-template-columns:340px minmax(0,calc(75vw - 355px));column-gap:73px;margin:0;padding:0 0 3rem 72px}
-@media(max-width:1000px){main{grid-template-columns:340px minmax(0,1fr);column-gap:2rem;padding:0 2rem 3rem}}
+@media(max-width:1000px){main{grid-template-columns:clamp(220px,28vw,340px) minmax(0,1fr);column-gap:2rem;padding:0 2rem 3rem}}
 aside{align-self:start}
 main>aside{margin-top:1.2rem}
 article{padding-top:2rem}
@@ -59,6 +59,7 @@ h2 a{color:inherit}
 .thumb img{display:block;width:180px;height:auto;border-radius:4px;box-shadow:0 2px 5px rgba(0,0,0,.16),0 2px 10px rgba(0,0,0,.12)}
 .badge{position:absolute;top:0;left:-8px;background:var(--accent);color:#fff;font-size:.8rem;line-height:1.2;padding:.15rem .45rem;border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,.25)}
 .title{font-weight:700}
+.aka{display:block;font-size:.75em;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:#828282}
 .authors u{text-decoration-thickness:1px;text-underline-offset:2px}
 .venue{font-style:italic}
 .links{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.6rem;font-size:.7rem;text-transform:uppercase}
@@ -69,15 +70,21 @@ h2 a{color:inherit}
 .links .abs{display:none;flex-basis:100%;font-size:.8rem;line-height:1.6;text-transform:none;margin:.5rem 0 0}
 .links input:checked~.abs{display:block}
 
-@media(min-width:761px) and (min-height:700px){aside{position:sticky;top:5rem}}
+@media(min-width:761px) and (min-height:560px){aside{position:sticky;top:5rem}main>aside .photo img{max-height:calc(100vh - 300px);object-fit:cover;object-position:top}}
 body>nav{position:sticky;top:0;background:var(--bg);z-index:1}
 
 @media(max-width:760px){
-  body>nav{padding:0 .75rem;gap:.6rem;font-size:min(1rem,4.4vw)}
-  body>nav .sep{display:none}
+  body>nav{padding:0 .75rem;gap:.6rem;font-size:min(1rem,4vw)}
+  body>nav .sep{border-left:0;padding-left:0;margin-left:0}
   main{grid-template-columns:minmax(0,1fr);gap:1rem;padding:0 1.2rem 2rem}
-  main>aside{margin-top:1rem;justify-self:center;width:100%;max-width:340px}
-  .photo img{width:100%;max-width:340px}
+  main>aside{margin-top:1rem;display:grid;grid-template-columns:min(34vw,140px) minmax(0,1fr);grid-template-rows:1fr auto auto auto 1fr;column-gap:1rem}
+  main>aside .photo{grid-row:1/6}
+  main>aside h1{grid-column:2;grid-row:2;margin:0;font-size:1.25rem}
+  main>aside .tag{grid-column:2;grid-row:3}
+  main>aside .social{grid-column:2;grid-row:4;justify-content:flex-start;gap:1rem;margin:.6rem 0 0 !important}
+  main>aside .social svg{height:24px}
+  .photo img{width:100%}
+  .py{font-size:min(1em,4vw)}
   main:not(.page)>article{border-left:0;border-top:1px solid rgba(0,0,0,.1);padding:1.2rem 0 0}
 }
 
@@ -201,6 +208,7 @@ article.post b,article.post strong{font-weight:700}
 
 /* home page: the selected-publication boxes are 85% of the text column (never narrower than 420px), figure 35% of the box */
 article .pub.row{width:85%;min-width:min(100%,420px)}
+@media(max-width:1000px){article .pub.row{width:100%}}
 article .pub.row .thumb{max-width:35%}
 @media(max-width:760px){
   article.post table{display:block;overflow-x:auto}
