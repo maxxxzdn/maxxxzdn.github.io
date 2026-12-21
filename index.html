@@ -52,14 +52,14 @@
 
   <article>
     <p>Hi! I am Maksim (for friends Max), welcome to my page :)</p>
-    <blockquote>
-      <p class="py"><code><b>&gt;&gt;&gt;</b> <b class="fn">print</b>(self.status)</code></p>
-      <p>4th year PhD student at AMLab; prev. intern at Google DeepMind and CuspAI.</p>
-      <p class="py"><code><b>&gt;&gt;&gt;</b> <b class="fn">print</b>(self.supervisors)</code></p>
-      <p>Max Welling and Jan-Willem van de Meent</p>
-      <p class="py"><code><b>&gt;&gt;&gt;</b> <b class="fn">print</b>(self.research_interests)</code></p>
-      <p>sparse attention; long-context modeling; hardware-aligned architectures; large-scale weather forecasting</p>
-    </blockquote>
+    <div class="term">
+      <p class="in"><b>&gt;&gt;&gt;</b> <b class="fn">print</b>(self.status)</p>
+      <p class="out">4th year PhD student at AMLab; prev. intern at Google DeepMind and CuspAI.</p>
+      <p class="in"><b>&gt;&gt;&gt;</b> <b class="fn">print</b>(self.supervisors)</p>
+      <p class="out">Max Welling and Jan-Willem van de Meent</p>
+      <p class="in"><b>&gt;&gt;&gt;</b> <b class="fn">print</b>(self.research_interests)</p>
+      <p class="out">sparse attention; long-context modeling; hardware-aligned architectures; large-scale weather forecasting</p>
+    </div>
 
     <h2><a href="/blog/">latest posts</a></h2>
     <table class="rows">
@@ -69,56 +69,11 @@
     </table>
 
     <h2><a href="/publications/">selected publications</a></h2>
-
-    <div class="pub row hl">
-      <div class="thumb"><img src="/img/pub/mosaic.webp" width="560" height="478" alt="" loading="lazy"><span class="badge">ICML</span></div>
-      <div class="info">
-        <p class="title"><span class="aka">Mosaic</span>(Sparse) Attention to the Details: Preserving Spectral Fidelity in ML-based Weather Forecasting Models</p>
-        <p class="authors"><u>Maksim Zhdanov</u>, Ana Lucic, Max Welling, and <span class="more"><input type="checkbox" id="more3" aria-label="Show all authors"><label for="more3">1 more author</label><span>Jan-Willem van de Meent</span></span></p>
-        <p class="venue">ICML 2026, FM4S @ ICLR 2026 (Runner-up Best Paper Award)</p>
-        <div class="links">
-          <input type="checkbox" id="abs3" aria-label="Show abstract"><label for="abs3">abs</label>
-          <a href="https://arxiv.org/abs/2604.16429">arxiv</a>
-          <a href="https://arxiv.org/pdf/2604.16429">pdf</a>
-          <a href="https://huggingface.co/maxxxzdn/mosaic">code</a>
-          <a href="https://maxxxzdn-mosaic.static.hf.space/index.html">demo</a>
-          <p class="abs">We introduce Mosaic, a probabilistic weather forecasting model that addresses two sources of spectral degradation in ML-based weather prediction: (1) training to predict the ensemble mean deterministically and (2) compressive encoding creating an information bottleneck. Mosaic combines learned functional perturbations for ensemble forecasting with block-sparse attention, a hardware-aligned formulation that shares keys and values across spatially adjacent queries, enabling each block to dynamically attend to the most relevant regions. By capturing arbitrarily long-range dependencies at linear cost, Mosaic processes high-resolution weather data without compression. Mosaic at 1.5° resolution matches or outperforms models trained on 0.25° data, with individual ensemble members exhibiting near-perfect spectral alignment across all resolved frequencies.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub row hl">
-      <div class="thumb"><img src="/img/pub/mspt.webp" width="560" height="433" alt="" loading="lazy"><span class="badge">CVPR (highlight)</span></div>
-      <div class="info">
-        <p class="title">MSPT: Efficient Large-Scale Physical Modeling via Parallelized Multi-Scale Attention</p>
-        <p class="authors">Pedro Curvo, Jan-Willem van de Meent, and <u>Maksim Zhdanov</u></p>
-        <p class="venue">CVPR 2026 (highlight)</p>
-        <div class="links">
-          <input type="checkbox" id="abs4" aria-label="Show abstract"><label for="abs4">abs</label>
-          <a href="https://arxiv.org/abs/2512.01738">arxiv</a>
-          <a href="https://arxiv.org/pdf/2512.01738">pdf</a>
-          <a href="https://github.com/pedrocurvo/mspt">code</a>
-          <p class="abs">A key scalability challenge in neural solvers for industrial-scale physics simulations is efficiently capturing both fine-grained local interactions and long-range global dependencies across millions of spatial elements. We introduce the Multi-Scale Patch Transformer (MSPT), an architecture that combines local point attention within patches with global attention to coarse patch-level representations. To partition the input domain into spatially-coherent patches, we employ ball trees, which handle irregular geometries efficiently. This dual-scale design enables MSPT to scale to millions of points on a single GPU. We validate our method on standard PDE benchmarks (elasticity, plasticity, fluid dynamics, porous flow) and large-scale aerodynamic datasets (ShapeNet-Car, Ahmed-ML), achieving state-of-the-art accuracy with substantially lower memory footprint and computational cost.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="pub row hl">
-      <div class="thumb"><img src="/img/pub/erwin.webp" width="560" height="452" alt="" loading="lazy"><span class="badge">ICML</span></div>
-      <div class="info">
-        <p class="title">Erwin: A Tree-based Hierarchical Transformer for Large-scale Physical Systems</p>
-        <p class="authors"><u>Maksim Zhdanov</u>, Max Welling, and Jan-Willem van de Meent</p>
-        <p class="venue">ICML 2025</p>
-        <div class="links">
-          <input type="checkbox" id="abs8" aria-label="Show abstract"><label for="abs8">abs</label>
-          <a href="https://arxiv.org/abs/2502.17019">arxiv</a>
-          <a href="https://arxiv.org/pdf/2502.17019.pdf">pdf</a>
-          <a href="/blog/erwin/">blog</a>
-          <a href="https://github.com/maxxxzdn/erwin">code</a>
-          <p class="abs">Large-scale physical systems defined on irregular grids pose significant scalability challenges for deep learning methods, especially in the presence of long-range interactions and multi-scale coupling. Traditional approaches that compute all pairwise interactions, such as attention, become computationally prohibitive as they scale quadratically with the number of nodes. We present Erwin, a hierarchical transformer inspired by methods from computational many-body physics, which combines the efficiency of tree-based algorithms with the expressivity of attention mechanisms. Erwin employs ball tree partitioning to organize computation, which enables linear-time attention by processing nodes in parallel within local neighborhoods of fixed size. Through progressive coarsening and refinement of the ball tree structure, complemented by a novel cross-ball interaction mechanism, it captures both fine-grained local details and global features. We demonstrate Erwin's effectiveness across multiple domains, including cosmology, molecular dynamics, and particle fluid dynamics, where it consistently outperforms baseline methods both in accuracy and computational efficiency.</p>
-        </div>
-      </div>
-    </div>
+    <table class="rows">
+      <tr><th>ICML 2026</th><td><a href="https://arxiv.org/abs/2604.16429"><span class="aka">Mosaic</span>(Sparse) Attention to the Details: Preserving Spectral Fidelity in ML-based Weather Forecasting Models</a> <span class="note">runner-up best paper, FM4S @ ICLR</span></td></tr>
+      <tr><th>CVPR 2026</th><td><a href="https://arxiv.org/abs/2512.01738">MSPT: Efficient Large-Scale Physical Modeling via Parallelized Multi-Scale Attention</a> <span class="note">highlight</span></td></tr>
+      <tr><th>ICML 2025</th><td><a href="https://arxiv.org/abs/2502.17019">Erwin: A Tree-based Hierarchical Transformer for Large-scale Physical Systems</a></td></tr>
+    </table>
 
     <h2><a href="/news/">news</a></h2>
     <table class="rows">
@@ -128,8 +83,6 @@
     </table>
   </article>
 </main>
-
-<script src="/pubs.js" defer></script>
 
 </body>
 </html>
