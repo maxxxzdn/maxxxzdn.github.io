@@ -53,8 +53,6 @@ h2 a{color:inherit}
 .rows th{font-weight:400;white-space:nowrap;padding-right:1.4rem}
 .rows code{font:inherit;background:var(--code);padding:0 .25rem;border-radius:3px}
 .rows th{width:calc(9ch + 1.4rem)}
-.rows .aka{display:inline;margin-right:.6em}
-.rows .note{font-size:.8em;color:#828282}
 .term{margin:1.5rem 0 0;padding:.8rem 1rem;background:var(--code);border-left:2px solid var(--accent);border-radius:0 4px 4px 0}
 .term p{margin:0}
 .term .in{white-space:nowrap;overflow-x:auto}
