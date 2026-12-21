@@ -52,6 +52,14 @@ h2 a{color:inherit}
 .rows th,.rows td{text-align:left;vertical-align:top;padding:.35rem 0}
 .rows th{font-weight:400;white-space:nowrap;padding-right:1.4rem}
 .rows code{font:inherit;background:var(--code);padding:0 .25rem;border-radius:3px}
+.rows th{width:calc(9ch + 1.4rem)}
+.rows .aka{display:inline;margin-right:.6em}
+.rows .note{font-size:.8em;color:#828282}
+.term{margin:1.5rem 0 0;padding:.8rem 1rem;background:var(--code);border-left:2px solid var(--accent);border-radius:0 4px 4px 0}
+.term p{margin:0}
+.term .in{white-space:nowrap;overflow-x:auto}
+.term .out{margin:0 0 .8rem}
+.term .out:last-child{margin:0}
 
 .pub{margin:1.6rem 0 2.2rem}
 .pub p{margin:0}
@@ -84,7 +92,7 @@ body>nav{position:sticky;top:0;background:var(--bg);z-index:1}
   main>aside .social{grid-column:2;grid-row:4;justify-content:flex-start;gap:1rem;margin:.6rem 0 0 !important}
   main>aside .social svg{height:24px}
   .photo img{width:100%}
-  .py{font-size:min(1em,4vw)}
+  .term{font-size:min(1em,4.2vw);padding:.7rem .8rem}
   main:not(.page)>article{border-left:0;border-top:1px solid rgba(0,0,0,.1);padding:1.2rem 0 0}
 }
 
