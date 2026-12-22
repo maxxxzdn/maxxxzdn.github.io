@@ -134,6 +134,25 @@ main.page h2{font-size:1.7rem;font-weight:400;margin:2rem 0 1rem}
 .more input:checked+label{display:none}
 .more input:checked~span{display:inline}
 .more input:focus-visible+label{outline:2px solid var(--accent)}
+/* the game on a touch screen: board and score line fit on the screen together, below the nav bar */
+@media(pointer:coarse) and (max-width:760px),(pointer:coarse) and (max-height:560px){
+  .photo{--top:64px;--fit:calc((100vh - var(--top) - 2.4rem)/1.4)} /* 1.4: height of the board for a width of 1 */
+  @supports(height:1svh){.photo{--fit:calc((100svh - var(--top) - 2.4rem)/1.4)}}
+  main>aside .photo.play{width:min(100%,var(--fit));margin-inline:auto;scroll-margin:calc(var(--top) + var(--fit)*.045) 0 2.2rem}
+  main>aside .photo.play .b{width:100%}
+}
+@media(pointer:coarse) and (max-height:560px) and (orientation:landscape){ /* every pixel of height counts here */
+  body:has(.photo.play)>nav{position:static}
+  .photo{--top:0px}
+  .photo .hud{font-size:.75rem}
+}
+@media(pointer:coarse){
+  .photo canvas{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+  .photo .hud{touch-action:none}
+  .hud span:last-child{margin:-.5rem -1.1rem -1.1rem;padding:.5rem 1.1rem 1.1rem}
+  .play-button{margin:-12px -12px -12px -6px;padding:12px 12px 12px 6px}
+}
+
 @media(max-width:760px){
   body>nav .brand{display:none}
 
