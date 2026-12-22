@@ -4,7 +4,7 @@
   const box = document.querySelector('.photo'), photo = box.querySelector('.a'), prize = box.querySelector('.b'), button = document.querySelector('.play-button');
   const FREE = 0, LINE = 1, TRAIL = 2, DONE = 3;
   const W = 137, S = 5, PAD = 6;    // grid width in cells, pixels per cell, cells the canvas sticks out of the picture
-  const GOAL = 75, R = 8;           // % to clear, radius of the boss in cells
+  const GOAL = 80, R = 8;           // % to clear, radius of the boss in cells
   const LEVELS = [                  // boss, the picture it guards, its speed in cells per tick
     ['wall-e', 'prof-alt', .5], ['hal 9000', 'game/2', .8], ['t-800', 'game/3', 1.1],
     ['shoggoth', 'game/4', 1.4], ['reaper', 'game/5', 2.2]
@@ -100,8 +100,8 @@
       }
       tapped = null;
     }
-    if (!me.d) { // standing still on an open line lights the fuse
-      if (trail.length && ++still > 30 && ++fuse >= trail.length) die();
+    if (!me.d) { // standing still on an open line for 1.5 s lights the fuse, which burns at a third of your speed
+      if (trail.length && ++still > 90 && (fuse += 1 / 3) >= trail.length) die();
       return;
     }
     still = 0;
