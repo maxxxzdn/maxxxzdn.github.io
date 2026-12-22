@@ -96,6 +96,25 @@
   }
       
 
+
+@media screen and (max-width: 768px) {
+  img, video {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  /* side-by-side pairs stack */
+  .img-container, .img-container2 {
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .img-container > :first-child, .img-container2 > :first-child {
+    margin-right: 0;
+  }
+}
   </style>
 </head>
 <body>
