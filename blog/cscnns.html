@@ -97,7 +97,23 @@
   background-color: white;
 }
 
+/* keep the block at page width, so long BibTeX lines scroll inside it */
+#BibTeX .container {
+  width: 100%;
+}
+
 @media screen and (max-width: 768px) {
+  /* wide equations scroll on their own; clip MathJax's hidden screen-reader copies */
+  mjx-container[display="true"] {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 6px 0;
+  }
+
+  .text-column {
+    overflow-x: clip;
+  }
+
   .container.is-wider-desktop {
     width: 95% !important;
   }
@@ -227,7 +243,7 @@
         </div>
       </div>
       <div class="column image-column">
-        <img src="../assets/CSCNNs_/static/images/cscnns_main.png" style="height: 100%;" alt="Title Image" class="teaser-image">
+        <img src="../assets/CSCNNs_/static/images/cscnns_main.png" alt="Title Image" class="teaser-image">
       </div>
     </div>
   </div>
