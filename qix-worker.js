@@ -519,14 +519,14 @@
       ctx = canvas.getContext('2d');
       setup();
       mode = 'ready';
-      say(o.touch ? 'swipe to start' : 'arrow keys to start', '×');
+      say(o.touch ? 'swipe and hold to move' : 'arrow keys to start', '×');
       run();
     } else if (type === 'down') {
       if (!go()) return;
       tapped = dir(d);
       held = [tapped, ...held.filter(h => h !== tapped)];
     } else if (type === 'up') held = held.filter(h => h !== dir(d));
-    else if (type === 'swipe') { if (go()) held = [dir(d)]; }
+    else if (type === 'swipe') { if (go()) held = [tapped = dir(d)]; } // tapped: a flick that is over before the next tick still counts
     else if (type === 'lift') held = [];
     else if (type === 'pause') pause();
     else if (type === 'close') self.close();

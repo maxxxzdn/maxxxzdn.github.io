@@ -6,7 +6,7 @@
   const W = 137, PAD = 6;           // as in qix-worker.js: grid width in cells, cells the canvas sticks out of the picture
   const KEYS = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'];
   const TOUCH = matchMedia('(pointer:coarse)').matches, STILL = matchMedia('(prefers-reduced-motion:reduce)');
-  let canvas, hud, worker, anchor = null, opening = false, angle = 0;
+  let canvas, hud, worker, anchor = null, finger, opening = false, angle = 0;
 
   if (!HTMLCanvasElement.prototype.transferControlToOffscreen) return button.remove(); // browsers before 2023
 
@@ -23,10 +23,12 @@
     // only real input counts (isTrusted): events made by a script are ignored
     on(canvas, 'pointerdown', e => {
       if (!e.isTrusted) return;
-      anchor = [e.clientX, e.clientY]; canvas.setPointerCapture(e.pointerId);
+      finger = e.pointerId; // the finger that came down last steers, others may rest on the board
+      anchor = [e.clientX, e.clientY]; canvas.setPointerCapture(finger);
     });
     on(canvas, 'pointermove', drag);
-    for (const t of ['pointerup', 'pointercancel']) on(canvas, t, e => { if (e.isTrusted) { anchor = null; send({ type: 'lift' }); } });
+    for (const t of ['pointerup', 'pointercancel']) on(canvas, t, e => { if (e.isTrusted && e.pointerId === finger) { anchor = null; send({ type: 'lift' }); } });
+    on(canvas, 'touchstart', e => e.preventDefault()); // no swiping back to the previous page, no magnifier on a long press
     hud = document.createElement('p');
     hud.className = 'hud';
     hud.setAttribute('aria-hidden', 'true');
@@ -43,7 +45,7 @@
     const board = canvas.transferControlToOffscreen();
     send({ type: 'open', canvas: board, photo: picture, H, best, touch: TOUCH }, [board, picture]);
     box.focus({ preventScroll: true });
-    if (TOUCH) box.scrollIntoView({ block: 'center' });
+    if (TOUCH) box.scrollIntoView({ block: 'center' }); // together with its scroll-margin, see style.css
   }
 
   function close() {
@@ -92,7 +94,7 @@
   }
 
   function drag(e) { // moves while the finger is down, stops when it lifts
-    if (!e.isTrusted || !anchor) return;
+    if (!e.isTrusted || !anchor || e.pointerId !== finger) return;
     const dx = e.clientX - anchor[0], dy = e.clientY - anchor[1];
     if (Math.hypot(dx, dy) < 10) return;
     send({ type: 'swipe', d: Math.abs(dx) > Math.abs(dy) ? +(dx > 0) : 2 + (dy > 0) });
@@ -119,5 +121,10 @@
     if (e.isTrusted && canvas && d >= 0) send({ type: 'up', d });
   });
   box.addEventListener('blur', pause);
+  matchMedia('(orientation:portrait)').addEventListener('change', () => { // the phone was turned: the board has a new size
+    if (!canvas || !TOUCH) return;
+    pause();
+    requestAnimationFrame(() => box.scrollIntoView({ block: 'center' }));
+  });
   document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
 })();
