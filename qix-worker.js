@@ -7,7 +7,8 @@
   const LEVELS = [                  // the picture the boss guards, its speed in cells per tick
     ['prof-alt', .5], ['game/2', .8], ['game/3', 1.1], ['game/4', 1.4], ['game/5', 2.2]
   ];
-  const LAST = LEVELS.length;       // the last level is meant to be cruel: a hunting boss and twice the minions
+  const LAST = LEVELS.length;       // the last level is meant to be cruel: a hunting boss and faster minions
+  const GATE = 120;                 // ticks a portal is open before the minion comes out of it
   const DIRS = [[-1, 0], [1, 0], [0, -1], [0, 1]]; // left, right, up, down
 
   // Lines live on even coordinates, so two of them never touch and there is always a cell of area in between.
@@ -77,7 +78,9 @@
       grid.forEach((g, i) => { if (!near[i]) grid[i] = DONE; });
       tidy();
     }
-    sparx = sparx.filter(s => at(s.x, s.y) === LINE); // minions on a line that is gone are dead until the next level
+    // minions on a line that is gone are dead until the next level, but on level 4 three out of four escape through a portal
+    sparx = sparx.filter(s => at(s.x, s.y) === LINE || level === 4 && (s.cut || (s.cut = Math.random() >= .25)));
+    for (const s of sparx) if (s.gate ? at(s.gate.x, s.gate.y) !== LINE : s.cut) s.gate = portal(); // a portal whose line is gone opens elsewhere
     const before = Math.floor(claimed);
     claimed = 100 * (1 - left / total);
     score += Math.floor(claimed) - before;
@@ -116,15 +119,22 @@
     });
   }
 
-  // A new minion on a random line, at least 25 cells from the player or else as far away as possible.
-  function spawn() {
+  // A random place on a line, at least 25 cells from the player or else as far away as possible.
+  function spot() {
     const spots = [];
     grid.forEach((g, i) => { if (g === LINE) spots.push([Math.abs(i % W - me.x) + Math.abs(Math.floor(i / W) - me.y), i]); });
     const far = spots.filter(([gap]) => gap >= 25);
     const i = far.length ? far[Math.floor(Math.random() * far.length)][1] : spots.sort((a, b) => b[0] - a[0])[0][1];
-    const x = i % W, y = Math.floor(i / W);
+    return { x: i % W, y: Math.floor(i / W) };
+  }
+
+  function spawn() {
+    const { x, y } = spot();
     sparx.push({ x, y, px: x, py: y, t: 0, n: born++ });
   }
+
+  // Where a minion of level 4 will come out, and in how many ticks: two seconds to get out of the way.
+  function portal() { return { ...spot(), t: GATE }; }
 
   /* ---- actors ---- */
   function walk() {
@@ -178,6 +188,12 @@
   function prowl() { for (boss of bosses) if (mode !== 'over') roam(); }
 
   function patrol(s) {
+    if (level === 4 && !s.gate && Math.random() < .01 / 60) s.gate = portal(); // a chance of 1% per second
+    if (s.gate) { // stand still until it is time to go
+      const { x, y } = s.gate;
+      if (!--s.gate.t) Object.assign(s, { x, y, px: x, py: y, t: 0, gate: null, cut: false });
+      return;
+    }
     s.t += level === LAST ? .7 : .4 + .06 * level;
     if (s.t < 1) return;
     s.t--;
@@ -195,7 +211,7 @@
     const mid = (W - 1) / 2;
     me = { x: mid, y: H - 1, d: null };
     sparx = [-1, 1].map(d => ({ x: mid, y: 0, px: mid - d, py: 0, t: 0 }));
-    if (level === LAST) for (const x of [0, W - 1]) sparx.push({ x, y: 80, px: x, py: 81, t: 0 });
+    if (level >= 4) for (const x of [0, W - 1]) sparx.push({ x, y: 80, px: x, py: 81, t: 0 });
     sparx.forEach((s, n) => { s.n = n; }); // which one it is, for its looks
     born = sparx.length;
     trail = []; fuse = still = safe = 0; flipped = false;
@@ -226,7 +242,7 @@
     if (mode === 'play') prowl();
     if (mode !== 'play') return;
     sparx.forEach(patrol);
-    if (!safe && !trail.length && sparx.some(s => Math.abs(s.x - me.x) + Math.abs(s.y - me.y) < 3)) die();
+    if (!safe && !trail.length && sparx.some(s => !s.cut && Math.abs(s.x - me.x) + Math.abs(s.y - me.y) < 3)) die();
   }
 
   function draw() {
@@ -240,7 +256,14 @@
       ctx.fillRect(i % W, Math.floor(i / W), 1, 1);
     });
     for (boss of bosses) portrait();
-    for (const s of sparx) minion(s, s.n);
+    const leaving = sparx.filter(s => s.gate);
+    for (const s of leaving) oval(s, s.gate.t, false);
+    for (const s of leaving) oval(s.gate, s.gate.t, true);
+    for (const s of sparx) {
+      ctx.globalAlpha = s.cut ? .5 : 1; // cut off from the lines: harmless until it is back
+      minion(s, s.n);
+    }
+    ctx.globalAlpha = 1;
     if (!safe || ticks % 12 < 8) dot(me, '#1b8ae4', 2.4);
   }
 
@@ -256,6 +279,32 @@
     const g = ctx.createRadialGradient(x, y, 0, x, y, r);
     stops.forEach(([at, c]) => g.addColorStop(at, c));
     disc(g, x, y, r);
+  }
+
+  // Portals as in Portal: blue where the minion goes in, orange where it will come out. They lie along the line and
+  // open at once; the rim of the orange one turns white as the time runs out.
+  function oval({ x, y }, t, exit) {
+    const gone = 1 - t / GATE, open = Math.min(1, gone * 8 + .2), [rim, light, haze] = exit ? ['#ff7a00', '#ffc46b', '255,122,0'] : ['#0a8cff', '#8fd8ff', '10,140,255'];
+    const ring = (rx, ry, color, line, from = 0, to = 2 * Math.PI) => {
+      ctx.beginPath(); ctx.ellipse(0, 0, rx, ry, 0, from, to);
+      ctx.strokeStyle = color; ctx.lineWidth = line; ctx.stroke();
+    };
+    ctx.save();
+    ctx.translate(x + .5, y + .5);
+    if (at(x - 1, y) === LINE || at(x + 1, y) === LINE) ctx.rotate(Math.PI / 2);
+    ctx.scale(open, open);
+    ctx.save();
+    ctx.scale(.66, 1);
+    glow(0, 0, 6.6, [0, `rgba(${haze},.9)`], [.7, `rgba(${haze},.75)`], [1, `rgba(${haze},0)`]);
+    ctx.restore();
+    ctx.beginPath(); ctx.ellipse(0, 0, 2.7, 4.7, 0, 0, 7); ctx.fillStyle = '#07090f'; ctx.fill();
+    ring(2.8, 4.8, rim, 1.3);
+    for (let i = 0; i < 3; i++) { // flames running around the rim
+      const a = ticks / 14 + i * 2 * Math.PI / 3;
+      ring(2.6 + .25 * Math.sin(ticks / 9 + i), 4.6, light, .5, a, a + 1.2);
+    }
+    if (exit) ring(2.8, 4.8, '#fff', .5, -Math.PI / 2, (2 * gone - .5) * Math.PI);
+    ctx.restore();
   }
 
   function minion(s, n) {
