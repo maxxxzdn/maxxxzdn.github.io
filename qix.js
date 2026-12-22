@@ -5,9 +5,8 @@
   const FREE = 0, LINE = 1, TRAIL = 2, DONE = 3;
   const W = 137, S = 5, PAD = 6;    // grid width in cells, pixels per cell, cells the canvas sticks out of the picture
   const GOAL = 80, R = 8;           // % to clear, radius of the boss in cells
-  const LEVELS = [                  // boss, the picture it guards, its speed in cells per tick
-    ['wall-e', 'prof-alt', .5], ['hal 9000', 'game/2', .8], ['t-800', 'game/3', 1.1],
-    ['shoggoth', 'game/4', 1.4], ['reaper', 'game/5', 2.2]
+  const LEVELS = [                  // the picture the boss guards, its speed in cells per tick
+    ['prof-alt', .5], ['game/2', .8], ['game/3', 1.1], ['game/4', 1.4], ['game/5', 2.2]
   ];
   const LAST = LEVELS.length;       // the last level is meant to be cruel: a hunting boss and twice the minions
   const DIRS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
@@ -17,7 +16,7 @@
   let H, grid, total, claimed;
   let canvas, ctx, hud, cover = document.createElement('canvas'), ghost = document.createElement('canvas'), fade = 0;
   let mode = '', paused, raf, last, lag, ticks, ended = 0;
-  let me, trail, fuse, still, safe, bosses, boss, sparx; // boss is the one of the bosses that is being moved or drawn
+  let me, trail, fuse, still, safe, bosses, boss, sparx, born; // born counts the minions of this level, dead ones too; boss is the one of the bosses that is being moved or drawn
   let level = 1, lives = 3, score = 0, best = 0;
   let held = [], tapped = null, anchor = null;
   try { best = +localStorage.qix || 0; } catch (e) {}
@@ -66,13 +65,24 @@
       for (const j of [i - 1, i + 1, i - W, i + W]) if (!seen[j] && grid[j] === FREE) { seen[j] = 1; todo.push(j); }
     }
     grid.forEach((g, i) => { if (g === FREE && !seen[i]) grid[i] = DONE; });
-    // lines that no longer border free area disappear
-    grid.forEach((g, i) => {
-      if (g !== LINE) return;
-      const x = i % W, y = (i - x) / W;
-      for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) if (at(x + a, y + b) === FREE) return;
-      grid[i] = DONE;
-    });
+    tidy();
+    // with several bosses an area can end up out of the player's reach: it is claimed too, and its boss joins another one
+    if (bosses.length > 1) {
+      const near = new Uint8Array(grid.length), walk = [me.y * W + me.x], cell = b => Math.floor(b.y) * W + Math.floor(b.x);
+      near[walk[0]] = 1; left = 0;
+      while (walk.length) {
+        const i = walk.pop(), x = i % W, y = (i - x) / W;
+        if (grid[i] === FREE) left++;
+        for (const [a, b] of Object.values(DIRS)) {
+          const j = i + a + b * W;
+          if (at(x + a, y + b) !== DONE && !near[j]) { near[j] = 1; walk.push(j); }
+        }
+      }
+      const host = bosses.find(b => near[cell(b)]);
+      for (const b of bosses) if (!near[cell(b)]) Object.assign(b, { x: host.x, y: host.y, a: host.a + Math.PI });
+      grid.forEach((g, i) => { if (!near[i]) grid[i] = DONE; });
+      tidy();
+    }
     sparx = sparx.filter(s => at(s.x, s.y) === LINE); // minions on a line that is gone are dead until the next level
     const before = Math.floor(claimed);
     claimed = 100 * (1 - left / total);
@@ -83,11 +93,33 @@
     fade = 1;
     if (claimed >= GOAL) {
       grid.fill(DONE);
-      if (level === LAST) { lives = 0; end('you won!'); } else { level++; end('next: ' + LEVELS[level - 1][0]); }
+      if (level === LAST) { lives = 0; end('you won!'); } else { level++; end(); }
     }
     // on the last level the boss splits in two at 30% and again at 60%
     if (level === LAST && mode === 'play') while (bosses.length < 1 + (claimed >= 30) + (claimed >= 60)) bosses.push({ ...bosses[0], a: bosses[0].a + Math.PI });
+    // level 4 sends in one more minion at 20, 40, 60 and 70%
+    if (level === 4 && mode === 'play') while (born < 2 + [20, 40, 60, 70].filter(p => claimed >= p).length) spawn();
     paint();
+  }
+
+  // Lines that no longer border free area disappear.
+  function tidy() {
+    grid.forEach((g, i) => {
+      if (g !== LINE) return;
+      const x = i % W, y = (i - x) / W;
+      for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) if (at(x + a, y + b) === FREE) return;
+      grid[i] = DONE;
+    });
+  }
+
+  // A new minion on a random line, at least 25 cells from the player or else as far away as possible.
+  function spawn() {
+    const spots = [];
+    grid.forEach((g, i) => { if (g === LINE) spots.push([Math.abs(i % W - me.x) + Math.abs(Math.floor(i / W) - me.y), i]); });
+    const far = spots.filter(([gap]) => gap >= 25);
+    const i = far.length ? far[Math.floor(Math.random() * far.length)][1] : spots.sort((a, b) => b[0] - a[0])[0][1];
+    const x = i % W, y = Math.floor(i / W);
+    sparx.push({ x, y, px: x, py: y, t: 0, n: born++ });
   }
 
   /* ---- actors ---- */
@@ -126,7 +158,7 @@
   }
 
   function roam() {
-    const speed = LEVELS[level - 1][2];
+    const speed = LEVELS[level - 1][1];
     let a = boss.a + (Math.random() - .5) * .3;
     if (level === LAST && mode === 'play' && trail.length) a += .02 * Math.sin(Math.atan2(me.y - boss.y, me.x - boss.x) - a);
     const any = () => Math.random() * 2 * Math.PI;
@@ -154,7 +186,7 @@
   /* ---- game ---- */
   function setup() {
     if (mode !== 'over' || !lives) { level = 1; lives = 3; score = 0; }
-    const file = n => `/img/${LEVELS[n - 1][1]}.webp`;
+    const file = n => `/img/${LEVELS[n - 1][0]}.webp`;
     if (!prize.src.endsWith(file(level))) prize.src = file(level);
     if (level < LAST) new Image().src = file(level + 1); // have the next picture ready
     board(); paint();
@@ -162,6 +194,8 @@
     me = { x: mid, y: H - 1, d: null };
     sparx = [-1, 1].map(d => ({ x: mid, y: 0, px: mid - d, py: 0, t: 0 }));
     if (level === LAST) for (const x of [0, W - 1]) sparx.push({ x, y: 80, px: x, py: 81, t: 0 });
+    sparx.forEach((s, n) => { s.n = n; }); // which one it is, for its looks
+    born = sparx.length;
     trail = []; fuse = still = safe = 0;
   }
 
@@ -177,7 +211,7 @@
     mode = 'over'; ended = performance.now();
     held = []; tapped = anchor = null;
     if (score > best) { best = score; try { localStorage.qix = best; } catch (e) {} }
-    say(why, 'score ' + score, 'hi ' + best, '×');
+    say(...why ? [why] : [], 'score ' + score, 'hi ' + best, '×');
   }
 
   function tick() {
@@ -202,7 +236,7 @@
       ctx.fillRect(i % W, Math.floor(i / W), 1, 1);
     });
     for (boss of bosses) portrait();
-    sparx.forEach(minion);
+    for (const s of sparx) minion(s, s.n);
     if (!safe || ticks % 12 < 8) dot(me, '#1b8ae4', 2.4);
   }
 
@@ -225,7 +259,7 @@
     ctx.translate(s.x + .5, s.y + .5);
     ctx.lineJoin = ctx.lineCap = 'round';
     if (level === 2 || level === 3) ctx.rotate(Math.atan2(s.y - s.py, s.x - s.px)); // these face where they go
-    [() => { // cube of pressed garbage, tumbling along
+    [() => { // level 1
       ctx.rotate(Math.sin(ticks / 12 + n * 2) * .2);
       const cube = 'M-2.8 -2.8H2.8V2.8H-2.8Z';
       ink('#2b2118', cube, 1); ink('#a3815a', cube);
@@ -233,7 +267,7 @@
       ink('#c9b28c', 'M-2.8 -.6L-.4 -.2L-1.4 1.2L-2.8 .8Z'); ink('#b8472f', 'M.8 -.4L2.8 .4V1.4L.4 1Z');
       ink('#6f8f5a', 'M-2.8 1.8L-.8 1.6L.2 2.8H-2.8Z'); ink('#d9dde0', 'M1.2 1.9L2.4 2L2 2.8H1Z');
       ink('#3a2c1f', 'M-2.8 -1.2L-.4 -.8L.8 -1.2L2.8 -.2M-1.4 1.4L.2 .4L.4 1.6L2.8 1.8', .3);
-    }, () => { // EVA pod, snipping at your air hose
+    }, () => { // level 2
       const snip = Math.abs(Math.sin(ticks / 10 + n)) * .55;
       for (const side of [1, -1]) {
         ctx.save();
@@ -244,7 +278,7 @@
       }
       disc('#222', -1, 0, 3.3); disc('#eef1f2', -1, 0, 2.8); disc('#111', -.6, 0, 1.8);
       glow(-.6, 0, 1.7, [0, '#fff2a0'], [.3, '#ff3a1a'], [1, 'rgba(120,0,0,0)']);
-    }, () => { // hunter-killer aerial: chrome drone with twin thrusters and a sweeping red scanner
+    }, () => { // level 3
       const scan = Math.sin(ticks / 9 + n * 2) * .3, thrust = Math.sin(ticks / 2 + n * 3) * .35;
       ctx.save(); ctx.translate(2.5, 0); ctx.rotate(scan);
       const beam = ctx.createLinearGradient(0, 0, 3.6, 0);
@@ -268,7 +302,8 @@
       ink('#eef5fc', 'M-2.7 -.38L1.6 -.52', .42);
       disc('#111', 2.2, 0, .82);
       glow(2.2, 0, 1.4, [0, '#fff4ea'], [.28, '#ff2a18'], [1, 'rgba(200,0,0,0)']);
-    }, () => { // two smileys, rolling: one happy, one not quite right
+    }, () => { // level 4
+      n %= 2;
       ctx.rotate((s.x + s.y) / 5 * (n ? -1 : 1));
       disc('#3a2a00', 0, 0, 3.7); disc(n ? '#ffb52e' : '#ffd83a', 0, 0, 3.2);
       if (n) {
@@ -278,7 +313,7 @@
         disc('#3a2a00', -1.1, -.9, .55); disc('#3a2a00', 1.1, -.9, .55);
         ink('#3a2a00', 'M-1.9 .6C-1 2.3 1 2.3 1.9 .6', .6);
       }
-    }, () => { // husk: a desiccated cybernetic zombie rushing with glowing blue tech veins
+    }, () => { // level 5
       const step = Math.sin(ticks / 4 + n * 2);
       if (s.x < s.px) ctx.scale(-1, 1);
       const limbs = `M-.7 1.3L${-.9 + step * 1.4} 3.9M.5 1.3L${.8 - step * 1.4} 3.9M.6 -.5L${3.2 + step * .4} ${-.9 - step * .5}M.4 .1L${3 - step * .4} ${.6 + step * .3}`;
@@ -303,7 +338,7 @@
     ctx.save();
     ctx.translate(boss.x, boss.y);
     ctx.lineJoin = ctx.lineCap = 'round';
-    [() => { // WALL-E
+    [() => { // level 1
       ctx.rotate(beat * .05);
       const eye = 'M-.3 -6.6C-1 -9 -6.4 -9.6 -7.6 -6.6C-8.2 -4.4 -6.6 -3.2 -4.4 -3.4C-2 -3.6 -.3 -4.4 -.3 -6.6Z';
       const track = 'M-4.4 1.6L-6.4 1.6L-8.4 5.6L-8.4 8.4L-4.4 8.4Z', body = 'M-5 -1.2H5V6.4H-5Z';
@@ -325,13 +360,13 @@
         disc('#47596a', -4.2, -6.2, 1.3);
       });
       disc('#fff', -4.9, -7, .6); disc('#fff', 3.5, -7, .6);
-    }, () => { // HAL 9000
+    }, () => { // level 2
       disc('#111', 0, 0, 8.6); disc('#c9ced1', 0, 0, 8.1); disc('#6d7376', 0, 0, 7.2); disc('#0a0000', 0, 0, 6.7);
       glow(0, 0, 6.5, [0, '#ff2a12'], [.35, '#c00a04'], [.75, '#4a0202'], [1, '#0a0000']);
       glow(0, 0, 3 + beat * .5, [0, '#fff7b0'], [.25, '#ffd23c'], [.5, '#ff4a1a'], [1, 'rgba(255,40,10,0)']);
       ink('rgba(255,255,255,.55)', 'M-4.4 -3.4A5.6 5.6 0 0 1 -1.4 -5.4', .7);
       ink('rgba(255,255,255,.3)', 'M4.4 3.4A5.6 5.6 0 0 1 1.4 5.4', .5);
-    }, () => { // T-800: chrome endoskeleton skull with jaw pistons and glowing red optics
+    }, () => { // level 3
       const clench = Math.max(0, Math.sin(ticks / 13)) * .35, look = Math.atan2(me.y - boss.y, me.x - boss.x);
       const dome = 'M0 -8C4.6 -8 6.8 -5.4 6.4 -2.2L7 -1L6.3 1.2L4.3 2.8L3.7 4.2H-3.7L-4.3 2.8L-6.3 1.2L-7 -1L-6.4 -2.2C-6.8 -5.4 -4.6 -8 0 -8Z';
       const jaw = 'M-4.3 2.9L-3.6 6.4L-1.8 7.8H1.8L3.6 6.4L4.3 2.9L3.2 4.2H-3.2Z';
@@ -372,7 +407,7 @@
         glow(x, y, 2.15 + beat * .2, [0, '#fff2e6'], [.16, '#ff3018'], [.52, 'rgba(220,10,0,.72)'], [1, 'rgba(180,0,0,0)']);
         disc('#fff5ec', x, y, .35);
       });
-    }, () => { // shoggoth: tar, tentacles and too many eyes
+    }, () => { // level 4
       const arms = [...Array(9)].map((_, k) => {
         const a = k * .7 + Math.sin(ticks / 17 + k) * .2, b = a + Math.sin(ticks / 11 + k * 2) * .6;
         return `M${4 * Math.cos(a)} ${4 * Math.sin(a)}Q${7 * Math.cos(a)} ${7 * Math.sin(a)} ${8.6 * Math.cos(b)} ${8.6 * Math.sin(b)}`;
@@ -388,14 +423,14 @@
         disc('#0d1a14', x, y, d + .35); disc('#e9f2c0', x, y, d);
         disc('#b3261e', x + .3 * d * Math.cos(boss.a), y + .3 * d * Math.sin(boss.a), d * .55); disc('#000', x + .35 * d * Math.cos(boss.a), y + .35 * d * Math.sin(boss.a), d * .25);
       });
-    }, () => { // reaper: sovereign-class dreadnought with curved cuttlefish carapace, five tapering legs and a crimson main cannon
+    }, () => { // level 5
       const sway = Math.sin(ticks / 32) * .06, flex = Math.sin(ticks / 16) * .35;
       ctx.rotate(sway);
       glow(0, 1.4, 5.2 + beat * .6, [0, 'rgba(255,42,18,.5)'], [.55, 'rgba(180,10,10,.16)'], [1, 'rgba(120,0,0,0)']);
       // central rear fifth leg behind the firing throat
       const keel = 'M-.75 1.8H.75L0 7.6Z';
       ink('#0a0d14', keel, 1); ink('#1b212c', keel);
-      // four long curved, tapering scythe-like Sovereign legs
+      // four long curved, tapering scythe-like legs
       const outer = `M-2.8 -1.8Q-6.8 .6 ${-7.2 - flex} 6.6Q-5.4 3.4 -4.5 1.6L-2.5 .4Z`;
       const inner = `M-1.9 .4Q-4.1 3.6 ${-2.7 + flex * .5} 8.4Q-1.8 5.2 -2 3.2L-1 1.4Z`;
       both(() => {
