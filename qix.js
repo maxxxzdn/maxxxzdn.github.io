@@ -55,7 +55,7 @@
   }
 
   // Turn the board and the drawing under it, shrinking them on the way so that they never get wider than they were.
-  function rotate(by, duration) {
+  function rotate(by) {
     const from = angle, ratio = prize.offsetHeight / prize.offsetWidth;
     angle = by ? angle + by : 0;
     const steps = [...Array(37)].map((_, i) => {
@@ -65,7 +65,7 @@
     for (const el of [canvas, prize]) {
       for (const old of el.getAnimations()) old.cancel();
       el.style.transform = angle ? `rotate(${angle}deg)` : '';
-      if (by && !STILL.matches) el.animate(steps, { duration, easing: 'ease-in-out' });
+      if (by && !STILL.matches) el.animate(steps, { duration: 150, easing: 'ease-in-out' });
     }
   }
 
@@ -73,7 +73,7 @@
     if (say) hud.replaceChildren(...say.map(p => Object.assign(document.createElement('span'), { textContent: p })));
     // the photo stays in place until the board has been drawn on top of it, or the drawing would flash up
     if (say && box.classList.contains('wait')) requestAnimationFrame(() => requestAnimationFrame(() => box.classList.remove('wait')));
-    if (turn) rotate(180, turn);
+    if (turn) rotate(180);
     if (picture) {
       rotate(0);
       const file = `/img/${picture}.webp`;
