@@ -7,7 +7,6 @@
   const LEVELS = [                  // the picture the boss guards, its speed in cells per tick
     ['prof-alt', .5], ['game/2', .8], ['game/3', 1.1], ['game/4', 1.4], ['game/5', 2.2]
   ];
-  const TURN = 150;                 // ticks it takes to turn the picture upside down
   const LAST = LEVELS.length;       // the last level is meant to be cruel: a hunting boss and twice the minions
   const DIRS = [[-1, 0], [1, 0], [0, -1], [0, 1]]; // left, right, up, down
 
@@ -17,7 +16,7 @@
   let mode = '', paused, raf, last, lag, ticks, ended = 0;
   let me, trail, fuse, still, safe, bosses, boss, sparx, born; // born counts the minions of this level, dead ones too; boss is the one of the bosses that is being moved or drawn
   let level = 1, lives = 3, score = 0, best = 0;
-  let held = [], tapped = null, flipped = false, turning = 0;
+  let held = [], tapped = null, flipped = false;
 
   const at = (x, y) => x < 0 || y < 0 || x >= W || y >= H ? DONE : grid[y * W + x];
 
@@ -94,16 +93,17 @@
     if (level === LAST && mode === 'play') while (bosses.length < 1 + (claimed >= 30) + (claimed >= 60)) bosses.push({ ...bosses[0], a: bosses[0].a + Math.PI });
     // level 3 sends in one more minion at 20, 40, 60 and 70%
     if (level === 3 && mode === 'play') while (born < 2 + [20, 40, 60, 70].filter(p => claimed >= p).length) spawn();
-    // on level 4 every cut may turn the whole picture upside down: the more is open, the likelier
-    if (level === 4 && mode === 'play' && Math.random() * 100 < claimed) turn();
+    // on level 4 every cut may turn the whole picture upside down: the more is open, the likelier, up to 25%
+    if (level === 4 && mode === 'play' && Math.random() * 100 < Math.min(claimed, 25)) turn();
     paint();
   }
 
-  // Half a turn of the picture, done by the page. Everybody waits for it to end, and keys always mean directions on the screen.
+  // Half a turn of the picture, done by the page while the game goes on. Keys always mean directions on the screen, also those held down now.
   function turn() {
-    flipped = !flipped; turning = TURN;
-    held = []; tapped = null;
-    postMessage({ turn: TURN * 1000 / 60 });
+    const back = d => DIRS[DIRS.indexOf(d) ^ 1];
+    flipped = !flipped;
+    held = held.map(back); tapped = tapped && back(tapped);
+    postMessage({ turn: true });
   }
 
   // Lines that no longer border free area disappear.
@@ -198,7 +198,7 @@
     if (level === LAST) for (const x of [0, W - 1]) sparx.push({ x, y: 80, px: x, py: 81, t: 0 });
     sparx.forEach((s, n) => { s.n = n; }); // which one it is, for its looks
     born = sparx.length;
-    trail = []; fuse = still = safe = turning = 0; flipped = false;
+    trail = []; fuse = still = safe = 0; flipped = false;
   }
 
   function die() {
@@ -220,7 +220,6 @@
 
   function tick() {
     ticks++;
-    if (turning) return turning--;
     if (mode !== 'play') return prowl();
     if (safe) safe--;
     walk();
